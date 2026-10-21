@@ -1,102 +1,77 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
-import { Menu, X, Code2 } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
+import { INTRO_DELAY } from '@/components/motion/Preloader'
 
 // Navigation links with section IDs
 const navLinks = [
-  { label: 'Ana Sayfa', href: '#hero' },
-  { label: 'Hakkımda', href: '#hakkimda' },
-  { label: 'Eğitim', href: '#egitim' },
-  { label: 'Yetenekler', href: '#yetenekler' },
-  { label: 'Deneyim', href: '#deneyim' },
   { label: 'Projeler', href: '#projeler' },
-  { label: 'Sertifikalar', href: '#sertifikalar' },
+  { label: 'Hakkımda', href: '#hakkimda' },
+  { label: 'Deneyim', href: '#yol' },
+  { label: 'Yetenekler', href: '#yetenekler' },
   { label: 'İletişim', href: '#iletisim' },
 ]
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const [activeSection, setActiveSection] = useState('hero')
+  const [hidden, setHidden] = useState(false)
+  const [active, setActive] = useState('')
+  const { scrollY } = useScroll()
 
-  // Track scroll for background blur and active section
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
+  // Hide while scrolling down, show again when scrolling up
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    const prev = scrollY.getPrevious() ?? 0
+    setHidden(y > prev && y > 300 && !isOpen)
 
-      // Active section detection
-      const sections = navLinks.map((l) => l.href.replace('#', ''))
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i])
-        if (el && window.scrollY >= el.offsetTop - 120) {
-          setActiveSection(sections[i])
-          break
-        }
-      }
+    let current = ''
+    for (const { href } of navLinks) {
+      const el = document.getElementById(href.slice(1))
+      if (el && y >= el.offsetTop - 200) current = href.slice(1)
     }
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+    setActive(current)
+  })
 
-  // Smooth scroll handler
-  const handleNavClick = useCallback(
-    (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-      e.preventDefault()
-      const id = href.replace('#', '')
-      const el = document.getElementById(id)
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }
-      setIsOpen(false)
-    },
-    []
-  )
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : ''
+  }, [isOpen])
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#0a0a0f]/90 backdrop-blur-xl border-b border-indigo-900/20 shadow-lg shadow-black/30'
-          : 'bg-transparent'
-      }`}
-      role="navigation"
-      aria-label="Ana navigasyon"
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-16">
-
-          {/* Logo / Brand */}
-          <a
-            href="#hero"
-            onClick={(e) => handleNavClick(e, '#hero')}
-            className="flex items-center gap-2 group"
-            aria-label="Ana sayfaya dön"
-          >
-            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform">
-              <Code2 size={18} className="text-white" />
-            </div>
-            <span className="font-bold text-slate-100 text-sm tracking-wide hidden sm:block">
-              Murat Efe<span className="text-indigo-400"> Çamoğlu</span>
-            </span>
+    <>
+      <motion.header
+        className="fixed top-4 inset-x-0 z-[80] flex justify-center px-4"
+        initial={false}
+        animate={{ y: hidden ? -100 : 0 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <motion.nav
+          className="w-full max-w-5xl flex items-center justify-between gap-4 h-14 pl-5 pr-2 rounded-full border border-white/10 bg-night/60 backdrop-blur-xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.6)]"
+          aria-label="Ana navigasyon"
+          initial={{ y: -80, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: INTRO_DELAY }}
+        >
+          <a href="#hero" className="font-display font-extrabold text-lg tracking-tight" aria-label="Sayfanın başına dön">
+            mec<span className="text-sky">.</span>dev
           </a>
 
-          {/* Desktop nav links */}
-          <ul className="hidden lg:flex items-center gap-1">
+          <ul className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
-              const sectionId = link.href.replace('#', '')
-              const isActive = activeSection === sectionId
+              const isActive = active === link.href.slice(1)
               return (
-                <li key={link.href}>
+                <li key={link.href} className="relative">
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      className="absolute inset-0 rounded-full bg-white/10"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    />
+                  )}
                   <a
                     href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
-                    className={`px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
-                      isActive
-                        ? 'text-indigo-400 bg-indigo-500/10'
-                        : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                    className={`relative block px-4 py-2 text-sm font-semibold transition-colors ${
+                      isActive ? 'text-snow' : 'text-mist hover:text-snow'
                     }`}
-                    aria-current={isActive ? 'page' : undefined}
                   >
                     {link.label}
                   </a>
@@ -105,64 +80,68 @@ export default function Navbar() {
             })}
           </ul>
 
-          {/* CTA button desktop */}
-          <a
-            href="#iletisim"
-            onClick={(e) => handleNavClick(e, '#iletisim')}
-            className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-lg transition-all duration-200 hover:shadow-lg hover:shadow-indigo-500/30 hover:-translate-y-0.5"
-          >
-            İletişim
-          </a>
-
-          {/* Mobile hamburger button */}
-          <button
-            onClick={() => setIsOpen((prev) => !prev)}
-            className="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/5 transition-all"
-            aria-label={isOpen ? 'Menüyü kapat' : 'Menüyü aç'}
-            aria-expanded={isOpen}
-          >
-            {isOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile dropdown menu */}
-      <div
-        className={`lg:hidden transition-all duration-300 overflow-hidden ${
-          isOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
-        }`}
-      >
-        <div className="bg-[#0d0d1a]/95 backdrop-blur-xl border-t border-indigo-900/20 px-4 py-4 space-y-1">
-          {navLinks.map((link) => {
-            const sectionId = link.href.replace('#', '')
-            const isActive = activeSection === sectionId
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className={`block px-4 py-3 rounded-lg text-sm font-medium transition-all ${
-                  isActive
-                    ? 'text-indigo-400 bg-indigo-500/10'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
-                }`}
-              >
-                {link.label}
-              </a>
-            )
-          })}
-
-          {/* Mobile contact button */}
-          <div className="pt-2">
+          <div className="flex items-center gap-2">
             <a
-              href="mailto:camoglumuratefe@gmail.com"
-              className="block text-center w-full px-4 py-3 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-lg transition-colors"
+              href="/cv.pdf"
+              download
+              className="hidden sm:inline-flex items-center h-10 px-5 rounded-full bg-sky text-night text-sm font-bold hover:bg-snow transition-colors"
             >
-              İletişime Geç
+              CV indir
             </a>
+            <button
+              onClick={() => setIsOpen((v) => !v)}
+              className="md:hidden relative w-10 h-10 rounded-full bg-white/10 flex flex-col items-center justify-center gap-1.5"
+              aria-label={isOpen ? 'Menüyü kapat' : 'Menüyü aç'}
+              aria-expanded={isOpen}
+            >
+              <motion.span className="block w-4 h-[2px] bg-snow rounded" animate={isOpen ? { rotate: 45, y: 4 } : { rotate: 0, y: 0 }} />
+              <motion.span className="block w-4 h-[2px] bg-snow rounded" animate={isOpen ? { rotate: -45, y: -4 } : { rotate: 0, y: 0 }} />
+            </button>
           </div>
-        </div>
-      </div>
-    </nav>
+        </motion.nav>
+      </motion.header>
+
+      {/* Mobile menu */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            className="md:hidden fixed inset-0 z-[75] bg-night/95 backdrop-blur-xl flex flex-col justify-center px-8"
+            initial={{ clipPath: 'circle(0% at 90% 5%)' }}
+            animate={{ clipPath: 'circle(150% at 90% 5%)' }}
+            exit={{ clipPath: 'circle(0% at 90% 5%)' }}
+            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+          >
+            <ul className="space-y-2">
+              {navLinks.map((link, i) => (
+                <motion.li
+                  key={link.href}
+                  initial={{ opacity: 0, x: -40 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.25 + i * 0.07, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <a
+                    href={link.href}
+                    onClick={() => setIsOpen(false)}
+                    className="font-display font-extrabold text-5xl hover:text-sky transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+            <motion.a
+              href="/cv.pdf"
+              download
+              className="mt-12 self-start inline-flex items-center h-12 px-6 rounded-full bg-sky text-night font-bold"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.65 }}
+            >
+              CV indir
+            </motion.a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   )
 }

@@ -1,34 +1,36 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
+import { useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 
 /**
- * Floating "Back to Top" button.
- * Appears after scrolling down 400px; smooth scrolls to top on click.
+ * Floating "Back to Top" button with a ring that fills as the page is read.
+ * Appears after scrolling down 600px.
  */
 export default function BackToTop() {
+  const { scrollY, scrollYProgress } = useScroll()
   const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => setVisible(window.scrollY > 400)
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
+  useMotionValueEvent(scrollY, 'change', (y) => setVisible(y > 600))
 
   return (
-    <button
-      onClick={scrollToTop}
-      aria-label="Sayfanın başına dön"
-      className={`fixed bottom-6 right-6 z-50 w-11 h-11 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center shadow-lg shadow-indigo-900/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-600/30 ${
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
-      }`}
-    >
-      <ArrowUp size={18} />
-    </button>
+    <AnimatePresence>
+      {visible && (
+        <motion.a
+          href="#hero"
+          aria-label="Sayfanın başına dön"
+          className="fixed bottom-5 right-5 z-[65] w-14 h-14 rounded-full bg-deep/80 backdrop-blur border border-white/10 flex items-center justify-center hover:text-sky transition-colors"
+          initial={{ opacity: 0, scale: 0.5, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.5, y: 20 }}
+          transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+        >
+          <svg className="absolute inset-0 -rotate-90" viewBox="0 0 56 56" aria-hidden="true">
+            <motion.circle cx="28" cy="28" r="26" fill="none" stroke="#13B9FD" strokeWidth="2" style={{ pathLength: scrollYProgress }} />
+          </svg>
+          <ArrowUp size={18} />
+        </motion.a>
+      )}
+    </AnimatePresence>
   )
 }

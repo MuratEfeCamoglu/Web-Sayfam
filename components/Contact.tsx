@@ -1,169 +1,99 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-import { Mail, MapPin, Github, Linkedin, Globe, Send } from 'lucide-react'
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { ArrowUpRight, Github, Linkedin, Globe } from 'lucide-react'
+import SplitText from '@/components/motion/SplitText'
+import Magnetic from '@/components/motion/Magnetic'
 
-function useReveal() {
-  const refs = useRef<HTMLElement[]>([])
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('visible')),
-      { threshold: 0.12 }
-    )
-    refs.current.forEach((el) => el && observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
-  return (el: HTMLElement | null) => {
-    if (el && !refs.current.includes(el)) refs.current.push(el)
-  }
-}
-
-const socialLinks = [
-  {
-    icon: Github,
-    label: 'GitHub',
-    value: 'github.com/MuratEfeCamoglu',
-    href: 'https://github.com/MuratEfeCamoglu',
-    color: 'hover:text-slate-200 hover:border-slate-400/40',
-  },
-  {
-    icon: Linkedin,
-    label: 'LinkedIn',
-    value: 'linkedin.com/in/murat-efe-çamoğlu',
-    href: 'https://www.linkedin.com/in/murat-efe-çamoğlu',
-    color: 'hover:text-sky-400 hover:border-sky-400/40',
-  },
-  {
-    icon: Globe,
-    label: 'Web Sitesi',
-    value: 'muratefecamoglu.vercel.app',
-    href: 'https://muratefecamoglu.vercel.app/',
-    color: 'hover:text-indigo-400 hover:border-indigo-400/40',
-  },
+const links = [
+  { icon: Github, label: 'GitHub', href: 'https://github.com/MuratEfeCamoglu' },
+  { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/murat-efe-%C3%A7amo%C4%9Flu' },
+  { icon: Globe, label: 'Web', href: 'https://muratefecamoglu.vercel.app/' },
 ]
 
+/** Contact section and footer, closing the page. */
 export default function Contact() {
-  const addRef = useReveal()
+  const ref = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] })
+  // Giant background word slides in from the right as the section arrives
+  const bgX = useTransform(scrollYProgress, [0, 1], ['30%', '-5%'])
+  const year = new Date().getFullYear()
 
   return (
-    <section id="iletisim" className="py-24 bg-[#0d0d1a] relative overflow-hidden">
-      <div className="glow-blob w-80 h-80 bg-indigo-600 bottom-0 left-1/2 -translate-x-1/2" aria-hidden="true" />
+    <footer id="iletisim" ref={ref} className="relative overflow-hidden pt-28 sm:pt-40 pb-10">
+      <div className="absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-flutter/40 via-flutter/10 to-transparent -z-10" aria-hidden="true" />
+      <motion.p
+        style={{ x: bgX }}
+        className="absolute bottom-24 left-0 whitespace-nowrap font-display font-extrabold text-[22vw] leading-none text-outline opacity-40 -z-10 select-none"
+        aria-hidden="true"
+      >
+        merhaba
+      </motion.p>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Section header */}
-        <div
-          ref={addRef as (el: HTMLDivElement | null) => void}
-          className="reveal mb-14"
-        >
-          <p className="text-indigo-400 text-sm font-semibold tracking-widest uppercase mb-2">
-            Bana Ulaşın
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-50 section-heading">
-            İletişim
-          </h2>
-        </div>
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <p className="text-sm font-bold uppercase tracking-[0.12em] text-sky">İletişim</p>
+        <h2 className="mt-4 font-display font-extrabold tracking-tight leading-[0.95] text-[clamp(2.8rem,9vw,8rem)]">
+          <SplitText text="Birlikte" inView />
+          <br />
+          <SplitText text="çalışalım." inView delay={0.2} letterClassName="text-fluid" />
+        </h2>
 
-        <div className="grid lg:grid-cols-2 gap-10">
-
-          {/* Left – contact info */}
-          <div
-            ref={addRef as (el: HTMLDivElement | null) => void}
-            className="reveal reveal-delay-1 space-y-6"
-          >
-            <p className="text-slate-300 leading-relaxed text-base">
-              Yeni fırsatlara, iş birliklerine ve ilginç projeler üzerine konuşmaya her zaman açığım.
-              Staj teklifleri veya herhangi bir soru için aşağıdaki kanallardan bana ulaşabilirsiniz.
-            </p>
-
-            {/* Direct email card */}
+        <div className="mt-14 flex flex-col lg:flex-row lg:items-center gap-12 lg:gap-20">
+          <Magnetic strength={0.25}>
             <a
               href="mailto:camoglumuratefe@gmail.com"
-              className="group flex items-center gap-4 card p-5 cursor-pointer"
-              aria-label="E-posta gönder"
+              className="group relative flex items-center justify-center w-44 h-44 sm:w-56 sm:h-56 rounded-full bg-sky text-night font-display font-extrabold text-xl text-center overflow-hidden"
             >
-              <div className="w-12 h-12 rounded-xl bg-indigo-500/15 flex items-center justify-center flex-shrink-0 group-hover:bg-indigo-500/25 transition-colors">
-                <Mail size={20} className="text-indigo-400" />
-              </div>
-              <div>
-                <p className="text-xs text-slate-500 mb-1 font-medium">E-Posta</p>
-                <p className="text-slate-200 font-semibold text-sm group-hover:text-indigo-300 transition-colors">
-                  camoglumuratefe@gmail.com
-                </p>
-              </div>
+              <span className="absolute inset-0 rounded-full bg-coral scale-0 group-hover:scale-100 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" />
+              <span className="relative leading-tight">
+                E-posta
+                <br />
+                gönder
+              </span>
             </a>
+          </Magnetic>
 
-            {/* Location card */}
-            <div className="flex items-center gap-4 card p-5">
-              <div className="w-12 h-12 rounded-xl bg-violet-500/15 flex items-center justify-center flex-shrink-0">
-                <MapPin size={20} className="text-violet-400" />
-              </div>
-              <div>
-                <p className="text-xs text-slate-500 mb-1 font-medium">Konum</p>
-                <p className="text-slate-200 font-semibold text-sm">Aydın, Türkiye</p>
-              </div>
-            </div>
-
-            {/* Social links */}
-            <div className="space-y-3">
-              <p className="text-xs text-slate-500 font-medium uppercase tracking-wide">Sosyal Medya</p>
-              {socialLinks.map(({ icon: Icon, label, value, href, color }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`flex items-center gap-3 text-slate-400 border border-transparent rounded-lg px-3 py-2.5 transition-all duration-200 hover:bg-white/3 ${color}`}
-                  aria-label={label}
-                >
-                  <Icon size={17} className="flex-shrink-0" />
-                  <span className="text-sm">{value}</span>
-                </a>
+          <div className="space-y-6">
+            <p className="text-lg text-mist max-w-md">
+              Staj, yeni mezun pozisyonları ve proje iş birlikleri için yazabilirsiniz.
+            </p>
+            <a
+              href="mailto:camoglumuratefe@gmail.com"
+              className="group inline-flex items-center gap-2 font-display font-bold text-xl sm:text-3xl break-all"
+            >
+              <span className="bg-[linear-gradient(currentColor,currentColor)] bg-no-repeat bg-[length:0%_2px] bg-left-bottom group-hover:bg-[length:100%_2px] transition-[background-size] duration-500">
+                camoglumuratefe@gmail.com
+              </span>
+              <ArrowUpRight className="shrink-0 text-sky group-hover:rotate-45 transition-transform" />
+            </a>
+            <ul className="flex flex-wrap gap-3">
+              {links.map(({ icon: Icon, label, href }) => (
+                <li key={label}>
+                  <Magnetic strength={0.4}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 h-12 px-5 rounded-full border border-white/15 bg-night/40 backdrop-blur font-semibold hover:border-sky hover:text-sky transition-colors"
+                    >
+                      <Icon size={17} />
+                      {label}
+                    </a>
+                  </Magnetic>
+                </li>
               ))}
-            </div>
-          </div>
-
-          {/* Right – call to action card */}
-          <div
-            ref={addRef as (el: HTMLDivElement | null) => void}
-            className="reveal reveal-delay-2"
-          >
-            <div className="card p-8 h-full flex flex-col justify-between bg-gradient-to-br from-indigo-900/20 to-violet-900/10">
-              <div>
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center mb-6 shadow-lg shadow-indigo-500/30">
-                  <Send size={24} className="text-white" />
-                </div>
-
-                <h3 className="text-xl font-bold text-slate-100 mb-3">
-                  Birlikte Bir Şeyler Yapalım!
-                </h3>
-                <p className="text-slate-400 leading-relaxed text-sm">
-                  Staj fırsatları, proje iş birlikleri veya yazılım geliştirme hakkında
-                  sohbet etmek ister misiniz? Mesajınızı bekliyorum.
-                </p>
-              </div>
-
-              <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                <a
-                  href="mailto:camoglumuratefe@gmail.com"
-                  className="btn-primary justify-center"
-                >
-                  <Mail size={16} />
-                  E-Posta Gönder
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/murat-efe-çamoğlu"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary justify-center"
-                >
-                  <Linkedin size={16} />
-                  LinkedIn
-                </a>
-              </div>
-            </div>
+            </ul>
           </div>
         </div>
+
+        <div className="mt-32 pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-sm text-mist">
+          <p>© {year} Murat Efe Çamoğlu · Aydın, Türkiye</p>
+          <a href="/cv.pdf" download className="hover:text-snow transition-colors">
+            CV indir (PDF) ↓
+          </a>
+        </div>
       </div>
-    </section>
+    </footer>
   )
 }

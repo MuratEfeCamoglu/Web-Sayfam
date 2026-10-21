@@ -6,8 +6,10 @@ Kişisel portfolyo web sitem. Next.js 14 ve Tailwind CSS kullanılarak geliştir
 
 - **Framework**: [Next.js 14](https://nextjs.org/) (App Router)
 - **Styling**: [Tailwind CSS v3](https://tailwindcss.com/)
+- **Animasyon**: [Framer Motion](https://www.framer.com/motion/)
+- **Smooth Scroll**: [Lenis](https://lenis.darkroom.engineering/)
 - **Icons**: [Lucide React](https://lucide.dev/)
-- **Font**: Inter (Google Fonts)
+- **Fontlar**: Plus Jakarta Sans, Inter, JetBrains Mono (`next/font/google`)
 - **Deployment**: [Vercel](https://vercel.com/)
 - **Language**: TypeScript
 
@@ -16,23 +18,36 @@ Kişisel portfolyo web sitem. Next.js 14 ve Tailwind CSS kullanılarak geliştir
 ```
 Web-Sayfam/
 ├── app/
-│   ├── layout.tsx          # Root layout, SEO metadata
+│   ├── layout.tsx          # Root layout, fontlar, SEO metadata
 │   ├── page.tsx            # Ana sayfa (tüm bölümler)
-│   └── globals.css         # Global stiller + Tailwind
+│   ├── globals.css         # Global stiller + Tailwind
+│   ├── icon.svg            # Favicon
+│   └── apple-icon.png      # Apple touch icon
 ├── components/
 │   ├── Navbar.tsx          # Sticky navbar + hamburger menü
 │   ├── Hero.tsx            # Hero bölümü
+│   ├── Marquee.tsx         # Kayan teknoloji şeridi
+│   ├── Projects.tsx        # Projeler (yatay galeri)
 │   ├── About.tsx           # Hakkımda
-│   ├── Education.tsx       # Eğitim (timeline)
-│   ├── Skills.tsx          # Yetenekler (badge grid)
-│   ├── Experience.tsx      # Deneyim (timeline)
-│   ├── Projects.tsx        # Projeler (kart grid)
+│   ├── Journey.tsx         # Deneyim & eğitim (timeline)
+│   ├── Skills.tsx          # Yetenekler
 │   ├── Certificates.tsx    # Sertifikalar
-│   ├── Contact.tsx         # İletişim
-│   ├── Footer.tsx          # Footer
-│   └── BackToTop.tsx       # Yukarı çık butonu
+│   ├── Contact.tsx         # İletişim + footer
+│   ├── Reveal.tsx          # Scroll ile beliren içerik sarmalayıcı
+│   ├── BackToTop.tsx       # Yukarı çık butonu
+│   └── motion/             # Animasyon bileşenleri
+│       ├── SmoothScroll.tsx    # Lenis smooth scroll
+│       ├── Preloader.tsx       # Açılış animasyonu
+│       ├── Cursor.tsx          # Özel imleç
+│       ├── ScrollProgress.tsx  # Scroll ilerleme çubuğu
+│       ├── SplitText.tsx       # Harf/kelime bazlı metin animasyonu
+│       ├── Magnetic.tsx        # Manyetik hover efekti
+│       └── Counter.tsx         # Sayaç animasyonu
+├── lib/
+│   └── projects.ts         # Proje verileri (başlık, açıklama, etiketler, linkler)
 ├── public/
-│   └── cv.pdf              # CV dosyası (buraya ekleyin)
+│   ├── cv.pdf              # CV dosyası
+│   └── projects/           # Proje ekran görüntüleri
 ├── package.json
 ├── tailwind.config.ts
 ├── next.config.js
@@ -50,7 +65,7 @@ Web-Sayfam/
 
 1. **Projeyi klonlayın:**
    ```bash
-   git clone https://github.com/muratefe/Web-Sayfam.git
+   git clone https://github.com/MuratEfeCamoglu/Web-Sayfam.git
    cd Web-Sayfam
    ```
 
@@ -97,6 +112,10 @@ vercel
 
 CV'nizi PDF formatında `public/cv.pdf` olarak kaydedin. Site otomatik olarak bu dosyayı indirme butonuna bağlar.
 
+## 🖼️ Proje Görselleri
+
+Proje ekran görüntüleri `public/projects/` klasöründe tutulur ve `lib/projects.ts` içindeki `image` alanından referans verilir. Görseli olmayan projeler emoji posteriyle gösterilir.
+
 ## ✏️ İçerik Güncelleme
 
 İçerikler ilgili component dosyalarından kolayca güncellenebilir:
@@ -105,10 +124,10 @@ CV'nizi PDF formatında `public/cv.pdf` olarak kaydedin. Site otomatik olarak bu
 |---|---|
 | Kişisel Bilgiler | `components/Hero.tsx` |
 | Hakkımda | `components/About.tsx` |
-| Eğitim | `components/Education.tsx` |
+| Teknoloji Şeridi | `components/Marquee.tsx` |
+| Deneyim & Eğitim | `components/Journey.tsx` |
 | Yetenekler | `components/Skills.tsx` |
-| Deneyim | `components/Experience.tsx` |
-| Projeler | `components/Projects.tsx` |
+| Projeler | `lib/projects.ts` (veri) · `components/Projects.tsx` (görünüm) |
 | Sertifikalar | `components/Certificates.tsx` |
 | İletişim | `components/Contact.tsx` |
 

@@ -3,207 +3,83 @@
 @tailwind utilities;
 
 /* ============================
-   Base & Root Styles
+   Base
    ============================ */
-:root {
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #0f0f1a;
-  --bg-card: #13131f;
-  --accent-primary: #6366f1;
-  --accent-secondary: #8b5cf6;
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --border-subtle: rgba(99, 102, 241, 0.15);
+html {
+  scroll-padding-top: 96px;
+  overflow-x: clip; /* clip (not hidden) keeps position: sticky working */
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: 'Inter', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  @apply bg-night text-snow font-sans antialiased;
+  overflow-x: clip;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #0a0a0f;
-}
-::-webkit-scrollbar-thumb {
-  background: #6366f1;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #8b5cf6;
+::selection {
+  background: #13b9fd;
+  color: #060913;
 }
 
-/* ============================
-   Section reveal animation
-   ============================ */
-.reveal {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-.reveal-delay-4 { transition-delay: 0.4s; }
-
-/* ============================
-   Gradient text utility
-   ============================ */
-.gradient-text {
-  background: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+:focus-visible {
+  outline: 2px solid #13b9fd;
+  outline-offset: 3px;
+  border-radius: 8px;
 }
 
-/* ============================
-   Card styles
-   ============================ */
-.card {
-  background: rgba(19, 19, 31, 0.8);
-  border: 1px solid rgba(99, 102, 241, 0.12);
-  backdrop-filter: blur(10px);
-  border-radius: 12px;
-  transition: all 0.3s ease;
-}
-.card:hover {
-  border-color: rgba(99, 102, 241, 0.35);
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.12);
-}
-
-/* ============================
-   Section heading underline
-   ============================ */
-.section-heading {
-  position: relative;
-  display: inline-block;
-}
-.section-heading::after {
+/* Fine film grain over everything — keeps big gradients from banding */
+.grain::after {
   content: '';
-  position: absolute;
-  bottom: -6px;
-  left: 0;
-  width: 60px;
-  height: 3px;
-  background: linear-gradient(90deg, #6366f1, #8b5cf6);
-  border-radius: 2px;
-}
-
-/* ============================
-   Timeline styles
-   ============================ */
-.timeline-line {
-  position: absolute;
-  left: 15px;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: linear-gradient(180deg, #6366f1, #8b5cf6, transparent);
-}
-.timeline-dot {
-  position: absolute;
-  left: 8px;
-  top: 6px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #6366f1;
-  border: 2px solid #0a0a0f;
-  box-shadow: 0 0 12px rgba(99, 102, 241, 0.5);
-}
-
-/* ============================
-   Gradient glow backgrounds
-   ============================ */
-.glow-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
+  position: fixed;
+  inset: 0;
+  z-index: 60;
   pointer-events: none;
-  opacity: 0.15;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ============================
-   Button styles
-   ============================ */
-.btn-primary {
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
-  color: white;
-  padding: 0.75rem 1.75rem;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 0.925rem;
-  transition: all 0.3s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border: none;
-  cursor: pointer;
-  text-decoration: none;
+/* Gradient text in the Flutter blues */
+.text-fluid {
+  background: linear-gradient(100deg, #13b9fd 0%, #6fd8ff 35%, #0553b1 70%, #13b9fd 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fluid-shift 6s ease-in-out infinite alternate;
 }
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(99, 102, 241, 0.4);
-  opacity: 0.9;
+@keyframes fluid-shift {
+  to {
+    background-position: 100% center;
+  }
 }
 
-.btn-secondary {
-  background: transparent;
-  color: #6366f1;
-  padding: 0.75rem 1.75rem;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 0.925rem;
-  transition: all 0.3s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border: 1px solid rgba(99, 102, 241, 0.5);
-  cursor: pointer;
-  text-decoration: none;
-}
-.btn-secondary:hover {
-  background: rgba(99, 102, 241, 0.1);
-  border-color: #6366f1;
-  transform: translateY(-2px);
+/* Outlined display text */
+.text-outline {
+  -webkit-text-stroke: 1.5px rgba(238, 243, 250, 0.35);
+  color: transparent;
 }
 
-/* ============================
-   Skill badge
-   ============================ */
-.skill-badge {
-  background: rgba(99, 102, 241, 0.08);
-  border: 1px solid rgba(99, 102, 241, 0.2);
-  color: #a5b4fc;
-  padding: 0.4rem 0.9rem;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  transition: all 0.25s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
+/* Hide the custom cursor on touch devices */
+@media (hover: none) {
+  .cursor-layer {
+    display: none;
+  }
 }
-.skill-badge:hover {
-  background: rgba(99, 102, 241, 0.18);
-  border-color: #6366f1;
-  color: #c4b5fd;
+
+@media (prefers-reduced-motion: reduce) {
+  .text-fluid,
+  .animate-marquee {
+    animation: none !important;
+  }
 }

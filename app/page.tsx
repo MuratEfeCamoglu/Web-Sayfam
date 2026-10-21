@@ -1,13 +1,16 @@
+import SmoothScroll from '@/components/motion/SmoothScroll'
+import Preloader from '@/components/motion/Preloader'
+import Cursor from '@/components/motion/Cursor'
+import ScrollProgress from '@/components/motion/ScrollProgress'
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
-import About from '@/components/About'
-import Education from '@/components/Education'
-import Skills from '@/components/Skills'
-import Experience from '@/components/Experience'
+import Marquee from '@/components/Marquee'
 import Projects from '@/components/Projects'
+import About from '@/components/About'
+import Journey from '@/components/Journey'
+import Skills from '@/components/Skills'
 import Certificates from '@/components/Certificates'
 import Contact from '@/components/Contact'
-import Footer from '@/components/Footer'
 import BackToTop from '@/components/BackToTop'
 
 /**
@@ -16,41 +19,39 @@ import BackToTop from '@/components/BackToTop'
  */
 export default function Home() {
   return (
-    <>
-      {/* Sticky navigation bar */}
+    <SmoothScroll>
+      <Preloader />
+      <Cursor />
+      <ScrollProgress />
       <Navbar />
 
       <main>
         {/* 1. Hero */}
         <Hero />
 
-        {/* 2. Hakkımda */}
+        {/* 2. Teknoloji şeridi */}
+        <Marquee />
+
+        {/* 3. Tamamlanan projeler — yatay galeri */}
+        <Projects />
+
+        {/* 4. Hakkımda */}
         <About />
 
-        {/* 3. Eğitim */}
-        <Education />
+        {/* 5. Deneyim & eğitim */}
+        <Journey />
 
-        {/* 4. Yetenekler */}
+        {/* 6. Yetenekler */}
         <Skills />
-
-        {/* 5. Deneyim */}
-        <Experience />
-
-        {/* 6. Projeler */}
-        <Projects />
 
         {/* 7. Sertifikalar */}
         <Certificates />
-
-        {/* 8. İletişim */}
-        <Contact />
       </main>
 
-      {/* Footer */}
-      <Footer />
+      {/* 8. İletişim + footer */}
+      <Contact />
 
-      {/* Floating back-to-top button */}
       <BackToTop />
-    </>
+    </SmoothScroll>
   )
 }

@@ -1,123 +1,98 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { motion } from 'framer-motion'
+import SplitText from '@/components/motion/SplitText'
 
-function useReveal() {
-  const refs = useRef<HTMLElement[]>([])
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('visible')),
-      { threshold: 0.12 }
-    )
-    refs.current.forEach((el) => el && observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
-  return (el: HTMLElement | null) => {
-    if (el && !refs.current.includes(el)) refs.current.push(el)
-  }
-}
-
-// Skills grouped by category with icons
+// Skills grouped by area; the first group is the primary focus and gets the wide tile,
+// the last one spans the closing row
 const skillGroups = [
   {
-    category: 'Programlama Dilleri',
-    emoji: '💻',
-    color: 'indigo',
-    skills: ['Dart', 'Python', 'TypeScript', 'JavaScript', 'C++', 'C#', 'Java'],
-  },
-  {
-    category: 'Mobil Geliştirme',
+    category: 'Mobil',
     emoji: '📱',
-    color: 'violet',
-    skills: ['Flutter', 'Android', 'Provider', 'BLoC / Cubit', 'go_router', 'Offline-first Mimari', 'UI/UX İlkeleri'],
+    skills: ['Flutter', 'Dart', 'Android', 'Riverpod', 'Provider', 'BLoC / Cubit', 'go_router', 'Offline-first mimari'],
   },
   {
-    category: 'Web Teknolojileri',
-    emoji: '🌐',
-    color: 'sky',
-    skills: ['Next.js', 'React', 'Tailwind CSS', 'HTML', 'CSS', 'JavaScript', 'REST API (Dart shelf)', 'Vitest & Playwright'],
+    category: 'Backend',
+    emoji: '⚙️',
+    skills: ['C# / .NET 10', 'ASP.NET Core', 'EF Core', 'FastAPI', 'Dart shelf', 'REST API', 'RabbitMQ', 'Docker'],
   },
   {
-    category: 'Veri & Backend',
+    category: 'Veri & veritabanı',
     emoji: '🗄️',
-    color: 'emerald',
-    skills: ['Firebase (Auth, Firestore, Storage)', 'SQLite', 'İlişkisel Veritabanı', 'Veritabanı Tasarımı'],
+    skills: ['PostgreSQL', 'SQLite', 'Redis', 'Firebase', 'Supabase', 'SQLAlchemy', 'pandas', 'scikit-learn'],
   },
   {
-    category: 'Entegrasyonlar & Araçlar',
-    emoji: '🔧',
-    color: 'amber',
-    skills: ['Google Gemini AI', 'Google ML Kit', 'Bluetooth Classic & BLE', 'OpenWeatherMap / OpenFoodFacts', 'Git & GitHub', 'Nesne Yönelimli Programlama', 'Qt Designer (PyQt)', 'C# Forms'],
+    category: 'Web arayüzü',
+    emoji: '🌐',
+    skills: ['TypeScript', 'React', 'Next.js', 'Vite', 'Tailwind CSS', 'TanStack Query'],
+  },
+  {
+    category: 'Yapay zekâ & entegrasyon',
+    emoji: '🧠',
+    skills: ['Google Gemini', 'Groq (LLM)', 'Google ML Kit', 'Bluetooth & BLE', 'OpenFoodFacts', 'TMDB'],
+  },
+  {
+    category: 'Test & araçlar',
+    emoji: '🧪',
+    skills: ['xUnit', 'pytest', 'Vitest', 'Playwright', 'k6', 'GitHub Actions', 'OpenTelemetry', 'Git'],
   },
 ]
 
-const colorMap: Record<string, string> = {
-  indigo: 'bg-indigo-500/10 border-indigo-500/20 text-indigo-300 hover:bg-indigo-500/20 hover:border-indigo-400/40',
-  violet: 'bg-violet-500/10 border-violet-500/20 text-violet-300 hover:bg-violet-500/20 hover:border-violet-400/40',
-  sky: 'bg-sky-500/10 border-sky-500/20 text-sky-300 hover:bg-sky-500/20 hover:border-sky-400/40',
-  emerald: 'bg-emerald-500/10 border-emerald-500/20 text-emerald-300 hover:bg-emerald-500/20 hover:border-emerald-400/40',
-  amber: 'bg-amber-500/10 border-amber-500/20 text-amber-300 hover:bg-amber-500/20 hover:border-amber-400/40',
-}
-
-const headerColorMap: Record<string, string> = {
-  indigo: 'text-indigo-400',
-  violet: 'text-violet-400',
-  sky: 'text-sky-400',
-  emerald: 'text-emerald-400',
-  amber: 'text-amber-400',
+// Pointer-following highlight via CSS variables (no re-render)
+const trackPointer = (e: React.MouseEvent<HTMLElement>) => {
+  const r = e.currentTarget.getBoundingClientRect()
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
+  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
 }
 
 export default function Skills() {
-  const addRef = useReveal()
-
   return (
-    <section id="yetenekler" className="py-24 bg-[#0d0d1a] relative overflow-hidden">
-      <div className="glow-blob w-80 h-80 bg-indigo-600 top-0 left-1/2 -translate-x-1/2" aria-hidden="true" />
+    <section id="yetenekler" className="py-24 sm:py-32">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <p className="text-sm font-bold uppercase tracking-[0.12em] text-sky">Yetenekler</p>
+        <h2 className="mt-3 font-display font-extrabold tracking-tight leading-none text-[clamp(2.6rem,7vw,5.5rem)]">
+          <SplitText text="Araç kutum" inView />
+        </h2>
+        <p className="mt-5 text-mist max-w-md">Hepsi yukarıdaki projelerden en az birinde kullanıldı.</p>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Section header */}
-        <div
-          ref={addRef as (el: HTMLDivElement | null) => void}
-          className="reveal mb-14"
-        >
-          <p className="text-indigo-400 text-sm font-semibold tracking-widest uppercase mb-2">
-            Teknik Yetkinlik
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-50 section-heading">
-            Yetenekler
-          </h2>
-        </div>
-
-        {/* Skill groups grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {skillGroups.map((group, i) => (
-            <div
+            <motion.div
               key={group.category}
-              ref={addRef as (el: HTMLDivElement | null) => void}
-              className={`reveal reveal-delay-${Math.min(i + 1, 4)} card p-6`}
+              onMouseMove={trackPointer}
+              className={`group relative p-7 rounded-3xl bg-deep border border-white/10 overflow-hidden ${i === 0 ? 'lg:col-span-2' : ''} ${i === skillGroups.length - 1 ? 'lg:col-span-3' : ''}`}
+              initial={{ opacity: 0, y: 50, rotateX: -15 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: (i % 3) * 0.1 }}
+              style={{ transformPerspective: 1000 }}
             >
-              {/* Group header */}
-              <div className="flex items-center gap-2 mb-4">
-                <span className="text-xl" role="img" aria-label={group.category}>
+              <span
+                className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                style={{ background: 'radial-gradient(380px circle at var(--mx) var(--my), rgba(19,185,253,0.14), transparent 50%)' }}
+                aria-hidden="true"
+              />
+              <div className="relative flex items-center gap-3">
+                <span className="text-2xl group-hover:scale-125 group-hover:rotate-12 transition-transform duration-300" aria-hidden="true">
                   {group.emoji}
                 </span>
-                <h3 className={`font-semibold text-sm ${headerColorMap[group.color]}`}>
-                  {group.category}
-                </h3>
+                <h3 className="font-display font-bold text-xl">{group.category}</h3>
               </div>
-
-              {/* Skill badges */}
-              <div className="flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
-                  <span
+              <ul className="relative mt-5 flex flex-wrap gap-2">
+                {group.skills.map((skill, j) => (
+                  <motion.li
                     key={skill}
-                    className={`inline-flex items-center px-3 py-1.5 rounded-md text-xs font-medium border transition-all duration-200 cursor-default ${colorMap[group.color]}`}
+                    className="px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.03] text-sm text-snow/90 hover:border-sky hover:text-sky hover:-translate-y-0.5 transition-all"
+                    initial={{ opacity: 0, scale: 0.6 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ type: 'spring', stiffness: 260, damping: 18, delay: 0.2 + j * 0.04 }}
                   >
                     {skill}
-                  </span>
+                  </motion.li>
                 ))}
-              </div>
-            </div>
+              </ul>
+            </motion.div>
           ))}
         </div>
       </div>

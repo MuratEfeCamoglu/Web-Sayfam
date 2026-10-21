@@ -1,25 +1,41 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 
-// Load Inter font from Google Fonts
-const inter = Inter({
-  subsets: ['latin'],
+// Display: bold, highly legible headlines
+const display = Plus_Jakarta_Sans({
+  subsets: ['latin', 'latin-ext'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-display',
+  weight: ['600', '700', '800'],
+})
+
+// Body: the most readable screen sans
+const body = Inter({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  variable: '--font-body',
+})
+
+// Utility: numbers, labels, measurements
+const mono = JetBrains_Mono({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  variable: '--font-mono',
 })
 
 // SEO Metadata
 export const metadata: Metadata = {
-  title: 'Murat Efe Çamoğlu | Mobile Developer · Flutter & Dart',
+  title: 'Murat Efe Çamoğlu | Mobil & Backend Geliştirici · Flutter, .NET, Python',
   description:
-    'Murat Efe Çamoğlu – Balıkesir Üniversitesi Bilgisayar Mühendisliği öğrencisi ve Flutter & Dart mobil geliştirici. Firebase, SQLite, Bluetooth/BLE ve Gemini AI ile uygulamalar.',
+    'Murat Efe Çamoğlu – Balıkesir Üniversitesi Bilgisayar Mühendisliği son sınıf öğrencisi. Flutter ile mobil uygulamalar, .NET ve FastAPI ile backend, Python ile veri ve yapay zekâ projeleri.',
   keywords: [
     'Murat Efe Çamoğlu',
     'yazılım geliştirici',
     'Flutter',
     'Dart',
-    'Firebase',
+    '.NET',
+    'FastAPI',
     'mobil uygulama',
     'Balıkesir Üniversitesi',
     'bilgisayar mühendisliği',
@@ -30,9 +46,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'tr_TR',
-    title: 'Murat Efe Çamoğlu | Mobile Developer · Flutter & Dart',
+    title: 'Murat Efe Çamoğlu | Mobil & Backend Geliştirici · Flutter, .NET, Python',
     description:
-      'Flutter ve modern teknolojilerle kullanıcı dostu, yüksek performanslı uygulamalar geliştiren yazılım geliştiricisi.',
+      'Flutter, .NET ve Python ile geliştirilmiş; testleri, ölçümleri ve ekran görüntüleriyle tamamlanmış projeler.',
     siteName: 'Murat Efe Çamoğlu Portfolio',
   },
   robots: {
@@ -45,7 +61,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0a0a0f',
+  themeColor: '#060913',
 }
 
 export default function RootLayout({
@@ -54,10 +70,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="tr" className={inter.variable}>
-      <body className="min-h-screen bg-[#0a0a0f] text-slate-100 font-sans antialiased">
-        {children}
-      </body>
+    <html lang="tr" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+      <body className="grain min-h-screen">{children}</body>
     </html>
   )
 }

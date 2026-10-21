@@ -1,109 +1,72 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-import { User, MapPin, GraduationCap, Code } from 'lucide-react'
+import { useRef } from 'react'
+import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
+import Reveal from '@/components/Reveal'
 
-// Reusable scroll-reveal hook
-function useReveal() {
-  const refs = useRef<HTMLElement[]>([])
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('visible')),
-      { threshold: 0.15 }
-    )
-    refs.current.forEach((el) => el && observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
-  return (el: HTMLElement | null) => {
-    if (el && !refs.current.includes(el)) refs.current.push(el)
-  }
-}
+const statement =
+  'Gerçek bir ihtiyaçtan yola çıkıyorum, ölçülebilir bir hedef koyuyorum ve projeyi testi, belgesi ve ekran görüntüleriyle bitiriyorum. Flutter ile internetsiz çalışan mobil uygulamalar, .NET ve FastAPI ile eşzamanlılığa dayanıklı backend’ler, Python ile veri ve yapay zekâ araçları geliştiriyorum.'
 
-const highlights = [
-  { icon: GraduationCap, label: 'Üniversite', value: 'Balıkesir Üniversitesi' },
-  { icon: Code, label: 'Bölüm', value: 'Bilgisayar Mühendisliği' },
-  { icon: User, label: 'Sınıf', value: '4. Sınıf (Son Sınıf)' },
-  { icon: MapPin, label: 'Konum', value: 'Aydın, Türkiye' },
+// Words that get the accent color once lit
+const highlight = new Set(['Flutter', '.NET', 'FastAPI', 'Python', 'bitiriyorum.'])
+
+const facts = [
+  { label: 'Üniversite', value: 'Balıkesir Üniversitesi' },
+  { label: 'Bölüm', value: 'Bilgisayar Mühendisliği · 4. sınıf' },
+  { label: 'Mezuniyet', value: '2027' },
+  { label: 'Konum', value: 'Aydın, Türkiye' },
+  { label: 'Diller', value: 'Türkçe · İngilizce B1 (Cambridge PET)' },
 ]
 
+function Word({ word, progress, range }: { word: string; progress: MotionValue<number>; range: [number, number] }) {
+  const opacity = useTransform(progress, range, [0.12, 1])
+  const y = useTransform(progress, range, [8, 0])
+  return (
+    <motion.span style={{ opacity, y }} className={`inline-block mr-[0.25em] ${highlight.has(word) ? 'text-sky' : ''}`}>
+      {word}
+    </motion.span>
+  )
+}
+
 export default function About() {
-  const addRef = useReveal()
+  const ref = useRef<HTMLParagraphElement>(null)
+  // Words light up one by one as the paragraph moves through the viewport
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.45'] })
+  const words = statement.split(' ')
 
   return (
-    <section
-      id="hakkimda"
-      className="py-24 bg-[#0d0d1a] relative overflow-hidden"
-    >
-      {/* Subtle background accent */}
-      <div className="glow-blob w-72 h-72 bg-indigo-700 top-10 right-10" aria-hidden="true" />
+    <section id="hakkimda" className="relative py-28 sm:py-40 overflow-hidden">
+      <div className="absolute -left-40 top-20 w-[480px] h-[480px] rounded-full bg-flutter/25 blur-[140px] -z-10" aria-hidden="true" />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <Reveal>
+          <p className="text-sm font-bold uppercase tracking-[0.12em] text-sky mb-8">Hakkımda</p>
+        </Reveal>
 
-        {/* Section header */}
-        <div
-          ref={addRef as (el: HTMLDivElement | null) => void}
-          className="reveal mb-14"
+        <p
+          ref={ref}
+          className="font-display font-bold leading-[1.15] tracking-tight text-[clamp(1.7rem,4vw,3.6rem)] max-w-6xl"
         >
-          <p className="text-indigo-400 text-sm font-semibold tracking-widest uppercase mb-2">
-            Tanışalım
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-50 section-heading">
-            Hakkımda
-          </h2>
-        </div>
+          {words.map((word, i) => (
+            <Word key={i} word={word} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />
+          ))}
+        </p>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-
-          {/* Left – bio text */}
-          <div
-            ref={addRef as (el: HTMLDivElement | null) => void}
-            className="reveal reveal-delay-1 space-y-5"
-          >
-            <p className="text-slate-300 leading-relaxed text-base">
-              Merhaba! Ben <strong className="text-slate-100">Murat Efe Çamoğlu</strong>, Balıkesir
-              Üniversitesi Bilgisayar Mühendisliği bölümünde 4. sınıf (son sınıf) öğrencisiyim. Yazılım
-              geliştirme konusunda kendimi sürekli geliştiren, yeni teknolojilere meraklı bir
-              bireyim.
-            </p>
-            <p className="text-slate-300 leading-relaxed text-base">
-              Birincil uzmanlık alanım <span className="text-indigo-400 font-semibold">Flutter / Dart</span>{' '}
-              ile mobil uygulama geliştirmedir. Uyku takibinden restoran adisyon sistemine, staj
-              defterinden Bluetooth seri terminaline kadar gerçek ihtiyaçlara yönelik uygulamalar
-              geliştiriyorum. Provider ve BLoC ile state yönetimi, Firebase ve SQLite ile veri
-              katmanı; Bluetooth/BLE ile donanım haberleşmesi ve Gemini AI gibi servis
-              entegrasyonları ilgi alanlarım arasında.
-            </p>
-            <p className="text-slate-300 leading-relaxed text-base">
-              Bunun yanı sıra nesne yönelimli programlama, ilişkisel veritabanı yönetimi ve
-              arayüz tasarımı konularında güçlü bir teorik ve pratik alt yapıya sahibim.
-              Son sınıf öğrencisi olarak 2027 mezuniyetimin ardından mobil geliştirici olarak profesyonel kariyerime devam etmeyi hedefliyorum.
-            </p>
-
-            {/* Language tag */}
-            <div className="flex flex-wrap gap-2 pt-2">
-              <span className="skill-badge">🇹🇷 Türkçe – Ana dil</span>
-              <span className="skill-badge">🇬🇧 İngilizce – Cambridge PET</span>
-            </div>
-          </div>
-
-          {/* Right – stat/highlight cards */}
-          <div
-            ref={addRef as (el: HTMLDivElement | null) => void}
-            className="reveal reveal-delay-2 grid grid-cols-2 gap-4"
-          >
-            {highlights.map(({ icon: Icon, label, value }) => (
-              <div key={label} className="card p-5">
-                <div className="w-9 h-9 rounded-lg bg-indigo-500/15 flex items-center justify-center mb-3">
-                  <Icon size={18} className="text-indigo-400" />
-                </div>
-                <p className="text-xs text-slate-500 font-medium uppercase tracking-wide mb-1">
-                  {label}
-                </p>
-                <p className="text-slate-200 font-semibold text-sm leading-snug">{value}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <dl className="mt-20 grid sm:grid-cols-2 lg:grid-cols-5 gap-px rounded-3xl overflow-hidden bg-white/10 border border-white/10">
+          {facts.map(({ label, value }, i) => (
+            <motion.div
+              key={label}
+              className="bg-night p-6 hover:bg-deep transition-colors"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-mist">{label}</dt>
+              <dd className="mt-2 font-semibold">{value}</dd>
+            </motion.div>
+          ))}
+        </dl>
       </div>
     </section>
   )
