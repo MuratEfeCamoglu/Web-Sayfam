@@ -5,7 +5,8 @@ import { useEffect, useRef } from 'react'
 /**
  * Round follower cursor in the accent blue: a small dot that sits on the pointer and a ring
  * that trails it. Over links/buttons the ring grows; over elements with data-cursor="…"
- * it fills and shows that label. The normal pointer stays visible.
+ * it fills and shows that label. While it is active the system pointer is hidden
+ * (html.has-custom-cursor in globals.css), so only the ball is visible.
  *
  * Kept cheap: no React state while moving — two elements moved with translate3d inside
  * requestAnimationFrame, and the loop stops as soon as the ring catches up.
@@ -22,6 +23,8 @@ export default function Cursor() {
     if (!ring || !dot || !labelEl) return
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const root = document.documentElement
+    root.classList.add('has-custom-cursor')
 
     let x = -100
     let y = -100
@@ -82,6 +85,7 @@ export default function Cursor() {
     document.documentElement.addEventListener('pointerleave', onLeave)
     return () => {
       cancelAnimationFrame(frame)
+      root.classList.remove('has-custom-cursor')
       window.removeEventListener('pointermove', onMove)
       document.removeEventListener('pointerover', onOver)
       document.documentElement.removeEventListener('pointerleave', onLeave)

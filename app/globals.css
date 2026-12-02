@@ -147,6 +147,11 @@ body {
   background: #13b9fd;
   transition: opacity 0.2s ease;
 }
+/* Hide the system pointer only while the custom cursor is running (fine pointers only) */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
 @media (hover: none) {
   .cursor-layer {
     display: none;
