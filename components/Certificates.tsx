@@ -62,7 +62,7 @@ export default function Certificates() {
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: i * 0.06 }}
               >
                 <Tag
-                  {...(cert.link ? { href: cert.link, target: '_blank', rel: 'noopener noreferrer', 'data-cursor': 'PDF' } : {})}
+                  {...(cert.link ? { href: cert.link, target: '_blank', rel: 'noopener noreferrer', 'data-cursor': 'pdf.open()' } : {})}
                   className="group relative grid grid-cols-[2rem_1fr_auto] sm:grid-cols-[3rem_1fr_14rem_auto] items-center gap-4 py-6 sm:py-7 px-1 overflow-hidden"
                 >
                   {/* Fill that rises on hover */}

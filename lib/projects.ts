@@ -9,6 +9,14 @@ export const categoryLabels: Record<Category, string> = {
   veri: 'Veri & Yapay Zekâ',
 }
 
+export interface SubProject {
+  title: string
+  description: string
+  live: string
+  github: string
+  image: string
+}
+
 export interface FeaturedProject {
   slug: string
   title: string
@@ -20,15 +28,67 @@ export interface FeaturedProject {
   github: string
   live?: string
   image?: string // optional — cards without a screenshot get an emoji poster
+  imageSize?: [number, number] // intrinsic width × height, so the whole image can be shown uncropped
   emoji: string
   // 'browser' = wide desktop screenshot, 'phone' = tall mobile screenshot, 'banner' = ready-made graphic
   frame: 'browser' | 'phone' | 'banner'
+  subProjects?: SubProject[] // smaller projects that live inside this one (same repo / same site)
   award?: string
   completed: string // completion month (from the repo's last push)
 }
 
 // Completed flagship projects, newest first
 export const featuredProjects: FeaturedProject[] = [
+  {
+    slug: 'nba-projeleri',
+    emoji: '🏀',
+    title: 'NBA Projeleri',
+    tagline: 'Veri analizi, fantezi değerleme ve tahmin oyunu tek sitede',
+    description:
+      'Ana proje “NBA Üçlük Devrimi”: 26 sezonluk veriden üçlüğün oyunu nasıl değiştirdiğini anlatan analiz (doğal deney, KMeans oyuncu tipleri, SHAP’lı LightGBM). Aynı sitede NBA Günlüğü ve iki alt proje yayında.',
+    proof: ['3PAr %17,0 → %41,5', '26 sezon', '2 alt proje'],
+    tags: ['Python', 'pandas', 'LightGBM', 'SHAP', 'TypeScript', 'Vite'],
+    category: 'veri',
+    github: 'https://github.com/MuratEfeCamoglu/NbaBlogWebiste',
+    live: 'https://nbablogwebsite.vercel.app/',
+    image: '/projects/nba-projeleri.jpg',
+    imageSize: [1440, 900],
+    frame: 'browser',
+    completed: 'Aralık 2026',
+    subProjects: [
+      {
+        title: 'Fantezi 9-Cat',
+        description: '582 oyuncunun 9-cat lig değeri, z-skorla 0–100',
+        live: 'https://nbablogwebsite.vercel.app/fantezi/index.html',
+        github: 'https://github.com/MuratEfeCamoglu/NbaBlogWebiste/tree/main/projeler/fantezi',
+        image: '/projects/nba-fantezi.jpg',
+      },
+      {
+        title: 'Alt / Üst',
+        description: 'Sezon öncesi sıralama ve galibiyet baremi tahmin oyunu',
+        live: 'https://nbablogwebsite.vercel.app/altust',
+        github: 'https://github.com/MuratEfeCamoglu/NbaBlogWebiste/tree/main/projeler/altust',
+        image: '/projects/nba-altust.jpg',
+      },
+    ],
+  },
+  {
+    slug: 'tolgaotoboya',
+    emoji: '🚗',
+    title: 'Tolga Oto Boya',
+    tagline: 'Oto boya atölyesi için kurumsal web sitesi',
+    description:
+      'Aydın’daki bir oto boya atölyesinin modern, animasyonlu tek sayfalık sitesi: hizmetler, tanıtım videosu, filtrelenebilir galeri ve lightbox, anlık “şu an açığız” durumu ve tek dokunuşla arama. Telefona göre ayrı tasarlandı.',
+    proof: ['Gerçek müşteri', 'Galeri + lightbox', 'Mobil öncelikli'],
+    tags: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
+    category: 'web',
+    github: 'https://github.com/MuratEfeCamoglu/TolgaOtoBoya-Website',
+    live: 'https://tolgaotoboya.vercel.app',
+    image: '/projects/tolgaotoboya.jpg',
+    imageSize: [1440, 900],
+    frame: 'browser',
+    completed: 'Aralık 2026',
+  },
   {
     slug: 'kariyerai',
     emoji: '🧠',
@@ -40,7 +100,8 @@ export const featuredProjects: FeaturedProject[] = [
     tags: ['Python', 'FastAPI', 'React 19', 'TypeScript', 'Tailwind CSS', 'Gemini'],
     category: 'veri',
     github: 'https://github.com/MuratEfeCamoglu/KariyerAI',
-    image: '/projects/kariyerai.png',
+    image: '/projects/kariyerai.jpg',
+    imageSize: [1440, 900],
     frame: 'browser',
     completed: 'Ekim 2026',
   },
@@ -56,7 +117,8 @@ export const featuredProjects: FeaturedProject[] = [
     category: 'web',
     github: 'https://github.com/MuratEfeCamoglu/EventTicketing',
     live: 'https://event-ticketing-alpha-seven.vercel.app',
-    image: '/projects/eventticketing.png',
+    image: '/projects/eventticketing.jpg',
+    imageSize: [1414, 884],
     frame: 'browser',
     completed: 'Ekim 2026',
   },
@@ -72,6 +134,7 @@ export const featuredProjects: FeaturedProject[] = [
     category: 'mobil',
     github: 'https://github.com/MuratEfeCamoglu/OnePhotoApp',
     image: '/projects/onephoto.png',
+    imageSize: [1176, 992],
     frame: 'banner',
     completed: 'Ekim 2026',
   },
@@ -87,39 +150,8 @@ export const featuredProjects: FeaturedProject[] = [
     category: 'mobil',
     github: 'https://github.com/MuratEfeCamoglu/CepteStaj',
     image: '/projects/ceptestaj.png',
+    imageSize: [1024, 500],
     frame: 'banner',
-    completed: 'Ekim 2026',
-  },
-  {
-    slug: 'fantasy9cat',
-    emoji: '🏀',
-    title: 'fantasy9cat',
-    tagline: 'Fantezi NBA 9-Cat oyuncu değerleme',
-    description:
-      '2025-26 NBA sezonu verisinden her oyuncunun 16 takımlı H2H 9-cat ligindeki değerini z-skorlarla tek bir 0–100 sayıya indirir ve o sayının nereden geldiğini adım adım gösteren bir site üretir.',
-    proof: ['582 oyuncu', '9 kategori', '1 blok ≈ 13,9 sayı'],
-    tags: ['Python', 'pandas', 'nba_api', 'Veri Analizi'],
-    category: 'veri',
-    github: 'https://github.com/MuratEfeCamoglu/NbaBlogWebiste/tree/main/projeler/fantezi',
-    live: 'https://nbablogwebsite.vercel.app/fantezi/index.html',
-    image: '/projects/fantasy9cat.jpg',
-    frame: 'browser',
-    completed: 'Ekim 2026',
-  },
-  {
-    slug: 'ucluk-devrimi',
-    emoji: '📈',
-    title: 'NBA Üçlük Devrimi',
-    tagline: '2000-01 → 2025-26: üçlük oyunu nasıl değiştirdi?',
-    description:
-      '26 sezonluk oyuncu ve 1979-80’e uzanan takım verisinden üçlüğün oyunun matematiğini, ligin yapısını ve oyuncu verimini nasıl değiştirdiğini anlatan analiz. Çizginin 1994-97’de kısaltılmasıyla doğal deney, KMeans oyuncu tipleri ve SHAP’lı LightGBM modeli; bulgular statik bir sitede SVG grafiklerle sunulur.',
-    proof: ['3PAr %17,0 → %41,5', '26 sezon', 'Doğal deney 27/27'],
-    tags: ['Python', 'pandas', 'LightGBM', 'SHAP', 'Veri Analizi'],
-    category: 'veri',
-    github: 'https://github.com/MuratEfeCamoglu/NbaBlogWebiste',
-    live: 'https://nbablogwebsite.vercel.app/ucluk-devrimi.html',
-    image: '/projects/ucluk-devrimi.png',
-    frame: 'browser',
     completed: 'Ekim 2026',
   },
   {
@@ -134,6 +166,7 @@ export const featuredProjects: FeaturedProject[] = [
     category: 'web',
     github: 'https://github.com/MuratEfeCamoglu/KutuphaneApi2',
     image: '/projects/kutuphane.jpg',
+    imageSize: [1536, 730],
     frame: 'browser',
     completed: 'Ekim 2026',
   },
@@ -149,6 +182,7 @@ export const featuredProjects: FeaturedProject[] = [
     category: 'mobil',
     github: 'https://github.com/MuratEfeCamoglu/SleepApp',
     image: '/projects/sleepapp.png',
+    imageSize: [780, 1688],
     frame: 'phone',
     completed: 'Eylül 2026',
   },
@@ -164,6 +198,7 @@ export const featuredProjects: FeaturedProject[] = [
     category: 'mobil',
     github: 'https://github.com/MuratEfeCamoglu/RestaurantApp',
     image: '/projects/restaurant.png',
+    imageSize: [780, 1688],
     frame: 'phone',
     completed: 'Eylül 2026',
   },
@@ -178,6 +213,8 @@ export const featuredProjects: FeaturedProject[] = [
     tags: ['Flutter', 'Firebase', 'Gemini AI', 'OpenFoodFacts'],
     category: 'mobil',
     github: 'https://github.com/MuratEfeCamoglu/Saglikla-App',
+    image: '/projects/saglikla.jpg',
+    imageSize: [472, 1024],
     frame: 'phone',
     award: 'Hackathon 2.liği',
     completed: 'Aralık 2025',
@@ -254,15 +291,6 @@ export const otherProjects: SmallProject[] = [
     github: 'https://github.com/MuratEfeCamoglu/Shoping_app',
   },
   {
-    emoji: '🚗',
-    title: 'Tolga Oto Boya',
-    description: 'Oto boya atölyesi için kurumsal web sitesi',
-    tech: 'HTML, CSS, JavaScript',
-    category: 'web',
-    github: 'https://github.com/MuratEfeCamoglu/TolgaOtoBoya-Website',
-    live: 'https://tolgaotoboya.vercel.app',
-  },
-  {
     emoji: '🌐',
     title: 'Web-Sayfam',
     description: 'Bu portfolyo sitesi',
@@ -282,15 +310,6 @@ export const wipProjects: SmallProject[] = [
     tech: 'Flutter, Riverpod, Supabase, TMDB',
     category: 'mobil',
     github: 'https://github.com/MuratEfeCamoglu/Series-Time',
-  },
-  {
-    emoji: '🏀',
-    title: 'NBA Sezon Öncesi Tahmin',
-    description: 'Sıralama ve Alt/Üst tahmin oyunu',
-    tech: 'TypeScript, Vite',
-    category: 'web',
-    github: 'https://github.com/MuratEfeCamoglu/NbaBlogWebiste/tree/main/projeler/altust',
-    live: 'https://nbablogwebsite.vercel.app/altust',
   },
   {
     emoji: '📡',

@@ -121,3 +121,46 @@ body {
     animation: none !important;
   }
 }
+
+/* ============================
+   Code cursor (components/motion/CodeCursor.tsx)
+   ============================ */
+.code-cursor__caret {
+  display: block;
+  width: 8px;
+  height: 15px;
+  background: var(--accent);
+  animation: caret-blink 1.05s steps(1) infinite;
+}
+.code-cursor__tag {
+  display: none;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.code-cursor[data-mode='tag'] .code-cursor__caret {
+  display: none;
+}
+.code-cursor[data-mode='tag'] .code-cursor__tag {
+  display: block;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (hover: none) {
+  .code-cursor {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .code-cursor__caret {
+    animation: none;
+  }
+}

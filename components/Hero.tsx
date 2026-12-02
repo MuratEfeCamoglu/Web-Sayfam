@@ -74,19 +74,19 @@ export default function Hero() {
         {/* Name beside a full, uncropped portrait */}
         <div className="mt-10 sm:mt-14 grid lg:grid-cols-12 gap-8 lg:gap-10 items-end">
           <motion.div
-            className="relative lg:col-span-4 lg:order-2 w-44 sm:w-60 lg:w-full lg:max-w-[340px] lg:ml-auto"
+            className="relative lg:col-span-4 lg:order-2 w-40 sm:w-56 lg:w-full lg:max-w-[300px] lg:ml-auto"
             initial={{ clipPath: 'inset(100% 0 0 0 round 24px)' }}
             animate={{ clipPath: 'inset(0% 0 0 0 round 24px)' }}
             transition={{ delay: D + 0.2, duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
           >
-            <div className="relative aspect-square rounded-3xl overflow-hidden bg-surface">
+            <div className="relative aspect-[3/4] rounded-3xl overflow-hidden bg-surface">
               <motion.div
                 className="absolute inset-0"
                 initial={{ scale: 1.25 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: D + 0.2, duration: 1.4, ease }}
               >
-                <Image src="/profile.jpg" alt="Murat Efe Çamoğlu" fill sizes="(min-width: 1024px) 340px, 240px" className="object-cover" priority />
+                <Image src="/murat-efe-camoglu.jpg" alt="Murat Efe Çamoğlu" fill sizes="(min-width: 1024px) 300px, 224px" className="object-cover object-top" priority />
               </motion.div>
             </div>
             <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-bg text-xs font-medium">

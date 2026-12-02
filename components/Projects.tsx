@@ -31,55 +31,36 @@ function useIsDesktop() {
   return isDesktop
 }
 
-/** Screenshot shown flat, in a phone body, as a banner, or as an emoji poster. */
+/**
+ * Every project gets the same 16:10 panel with its image centered and fully visible (never cropped):
+ * desktop screenshots and banners as rounded sheets, phone screenshots inside a slim phone body.
+ */
 function ProjectMedia({ project }: { project: FeaturedProject }) {
-  if (!project.image) {
+  if (!project.image || !project.imageSize) {
     return (
-      <div className="h-full w-full grid place-items-center bg-accent">
-        <motion.span
-          className="text-[6rem] sm:text-[8rem]"
-          animate={{ y: [0, -12, 0], rotate: [0, -6, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-          aria-hidden="true"
-        >
+      <div className="h-full w-full grid place-items-center bg-surface">
+        <span className="text-[6rem]" aria-hidden="true">
           {project.emoji}
-        </motion.span>
+        </span>
       </div>
     )
   }
 
-  if (project.frame === 'phone') {
-    return (
-      <div className="h-full w-full flex items-end justify-center pt-8 bg-surface overflow-hidden">
-        <div
-          className="relative h-[118%] aspect-[780/1688] rounded-t-[1.8rem] border-[6px] border-b-0 border-fg/90 overflow-hidden"
-        >
-          <Image src={project.image} alt={`${project.title} ekran görüntüsü`} fill sizes="260px" className="object-cover object-top" />
-        </div>
-      </div>
-    )
-  }
-
-  if (project.frame === 'browser') {
-    return (
-      <div className="h-full w-full px-[7%] pt-[6%] bg-surface overflow-hidden">
-        <div className="relative h-[115%] rounded-t-lg overflow-hidden bg-bg shadow-[0_30px_60px_-30px_rgba(0,0,0,0.5)]">
-          <div className="absolute top-0 inset-x-0 h-6 bg-surface flex items-center gap-1.5 px-3 z-10">
-            <span className="w-2 h-2 rounded-full bg-fg/25" />
-            <span className="w-2 h-2 rounded-full bg-fg/25" />
-            <span className="w-2 h-2 rounded-full bg-fg/25" />
-          </div>
-          <div className="absolute inset-0 top-6">
-            <Image src={project.image} alt={`${project.title} ekran görüntüsü`} fill sizes="(min-width: 1024px) 720px, 100vw" className="object-cover object-top" />
-          </div>
-        </div>
-      </div>
-    )
-  }
+  const [w, h] = project.imageSize
+  const phone = project.frame === 'phone'
 
   return (
-    <div className="relative h-full w-full">
-      <Image src={project.image} alt={`${project.title} tanıtım görseli`} fill sizes="(min-width: 1024px) 720px, 100vw" className="object-cover object-top" />
+    <div className={`h-full w-full flex items-center justify-center bg-surface ${phone ? 'p-[5%]' : 'p-[6%]'}`}>
+      <Image
+        src={project.image}
+        alt={`${project.title} ekran görüntüsü`}
+        width={w}
+        height={h}
+        sizes={phone ? '220px' : '(min-width: 1024px) 560px, 90vw'}
+        className={`max-h-full max-w-full w-auto h-auto shadow-[0_24px_48px_-24px_rgba(0,0,0,0.45)] transition-transform duration-700 ease-expo group-hover:scale-[1.03] ${
+          phone ? 'rounded-[1.4rem] border-[5px] border-fg' : 'rounded-lg'
+        }`}
+      />
     </div>
   )
 }
@@ -91,19 +72,19 @@ function ProjectCard({ project, index, total }: { project: FeaturedProject; inde
   const inView = useInView(ref, { once: true, amount: 0.25 })
 
   return (
-    <article ref={ref} id={project.slug} className="group flex flex-col h-full scroll-mt-24">
+    <article ref={ref} id={project.slug} className="group flex flex-col scroll-mt-24">
       <motion.a
         href={project.live ?? project.github}
         target="_blank"
         rel="noopener noreferrer"
-        data-cursor={project.live ? 'Canlı' : 'Kod'}
-        className="relative block h-60 sm:h-80 lg:h-auto lg:flex-1 lg:min-h-0 rounded-2xl overflow-hidden"
+        data-cursor={project.live ? 'site.open()' : 'git.open()'}
+        className="relative block aspect-[16/10] rounded-2xl overflow-hidden"
         aria-label={`${project.title} — ${project.live ? 'canlı site' : 'GitHub deposu'}`}
         initial={{ clipPath: 'inset(100% 0% 0% 0% round 16px)' }}
         animate={{ clipPath: inView ? 'inset(0% 0% 0% 0% round 16px)' : 'inset(100% 0% 0% 0% round 16px)' }}
         transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
       >
-        <div className="absolute inset-0 transition-transform duration-700 ease-expo group-hover:scale-[1.03]">
+        <div className="absolute inset-0">
           <ProjectMedia project={project} />
         </div>
         {project.award && (
@@ -159,6 +140,35 @@ function ProjectCard({ project, index, total }: { project: FeaturedProject; inde
           ))}
         </ul>
         <p className="mt-3 font-mono text-xs text-muted truncate">{project.tags.join(' / ')}</p>
+
+        {/* Sub-projects living on the same site / in the same repo */}
+        {project.subProjects && (
+          <div className="mt-5">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">Alt projeler</p>
+            <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {project.subProjects.map((sub) => (
+                <li key={sub.title}>
+                  <a
+                    href={sub.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor="site.open()"
+                    className="group/sub flex items-center gap-3 p-2 pr-3 rounded-xl border border-line hover:border-fg transition-colors duration-300"
+                  >
+                    <Image src={sub.image} alt="" width={96} height={60} className="w-16 h-10 rounded-md object-cover object-top shrink-0" />
+                    <span className="min-w-0">
+                      <span className="flex items-center gap-1 text-sm font-medium">
+                        {sub.title}
+                        <ArrowUpRight size={14} className="transition-transform duration-300 group-hover/sub:rotate-45" />
+                      </span>
+                      <span className="block text-xs text-muted truncate">{sub.description}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </article>
   )
@@ -211,7 +221,7 @@ function HorizontalGallery() {
   return (
     <div ref={sectionRef} style={{ height: `calc(100vh + ${distance}px)` }} className="relative">
       <div className="sticky top-0 h-screen overflow-hidden flex flex-col justify-center">
-        <motion.div ref={trackRef} style={{ x }} className="will-change-transform flex items-stretch gap-10 pl-[5vw] pr-[5vw] h-[min(76vh,740px)] mt-8">
+        <motion.div ref={trackRef} style={{ x }} className="will-change-transform flex items-start gap-10 pl-[5vw] pr-[5vw]">
           <div className="w-[34vw] shrink-0 flex flex-col justify-center">
             <SectionTitle />
             <p className="mt-10 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-muted">
@@ -223,7 +233,7 @@ function HorizontalGallery() {
           </div>
 
           {featuredProjects.map((project, i) => (
-            <div key={project.slug} className="w-[min(44vw,640px)] shrink-0">
+            <div key={project.slug} className="w-[min(40vw,600px)] shrink-0">
               <ProjectCard project={project} index={i} total={featuredProjects.length} />
             </div>
           ))}
