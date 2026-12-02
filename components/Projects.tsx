@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Image from 'next/image'
-import { motion, useInView, useScroll, useSpring, useTransform, useMotionValueEvent, type MotionValue } from 'framer-motion'
+import { motion, useInView, useScroll, useTransform, useMotionValueEvent } from 'framer-motion'
 import { ArrowUpRight, ArrowRight } from 'lucide-react'
 import SplitText from '@/components/motion/SplitText'
 import Reveal from '@/components/Reveal'
@@ -32,7 +32,7 @@ function useIsDesktop() {
 }
 
 /** Screenshot shown flat, in a phone body, as a banner, or as an emoji poster. */
-function ProjectMedia({ project, parallax }: { project: FeaturedProject; parallax?: MotionValue<string> }) {
+function ProjectMedia({ project }: { project: FeaturedProject }) {
   if (!project.image) {
     return (
       <div className="h-full w-full grid place-items-center bg-accent">
@@ -51,12 +51,11 @@ function ProjectMedia({ project, parallax }: { project: FeaturedProject; paralla
   if (project.frame === 'phone') {
     return (
       <div className="h-full w-full flex items-end justify-center pt-8 bg-surface overflow-hidden">
-        <motion.div
-          style={{ y: parallax }}
+        <div
           className="relative h-[118%] aspect-[780/1688] rounded-t-[1.8rem] border-[6px] border-b-0 border-fg/90 overflow-hidden"
         >
           <Image src={project.image} alt={`${project.title} ekran görüntüsü`} fill sizes="260px" className="object-cover object-top" />
-        </motion.div>
+        </div>
       </div>
     )
   }
@@ -64,7 +63,7 @@ function ProjectMedia({ project, parallax }: { project: FeaturedProject; paralla
   if (project.frame === 'browser') {
     return (
       <div className="h-full w-full px-[7%] pt-[6%] bg-surface overflow-hidden">
-        <motion.div style={{ y: parallax }} className="relative h-[115%] rounded-t-lg overflow-hidden bg-bg shadow-[0_30px_60px_-30px_rgba(0,0,0,0.5)]">
+        <div className="relative h-[115%] rounded-t-lg overflow-hidden bg-bg shadow-[0_30px_60px_-30px_rgba(0,0,0,0.5)]">
           <div className="absolute top-0 inset-x-0 h-6 bg-surface flex items-center gap-1.5 px-3 z-10">
             <span className="w-2 h-2 rounded-full bg-fg/25" />
             <span className="w-2 h-2 rounded-full bg-fg/25" />
@@ -73,24 +72,21 @@ function ProjectMedia({ project, parallax }: { project: FeaturedProject; paralla
           <div className="absolute inset-0 top-6">
             <Image src={project.image} alt={`${project.title} ekran görüntüsü`} fill sizes="(min-width: 1024px) 720px, 100vw" className="object-cover object-top" />
           </div>
-        </motion.div>
+        </div>
       </div>
     )
   }
 
   return (
-    <motion.div style={{ y: parallax }} className="relative h-[115%] w-full">
+    <div className="relative h-full w-full">
       <Image src={project.image} alt={`${project.title} tanıtım görseli`} fill sizes="(min-width: 1024px) 720px, 100vw" className="object-cover object-top" />
-    </motion.div>
+    </div>
   )
 }
 
 /** Borderless project card: media panel on top, a quiet typographic block below. */
 function ProjectCard({ project, index, total }: { project: FeaturedProject; index: number; total: number }) {
   const ref = useRef<HTMLElement>(null)
-  // Screenshot drifts inside its frame as the card passes through the viewport
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const parallax = useTransform(scrollYProgress, [0, 1], ['5%', '-5%'])
   // Curtain reveal — keyed to the (unclipped) card, so it also fires inside the horizontal track
   const inView = useInView(ref, { once: true, amount: 0.25 })
 
@@ -107,8 +103,8 @@ function ProjectCard({ project, index, total }: { project: FeaturedProject; inde
         animate={{ clipPath: inView ? 'inset(0% 0% 0% 0% round 16px)' : 'inset(100% 0% 0% 0% round 16px)' }}
         transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
       >
-        <div className="absolute inset-0 transition-transform duration-[1.2s] ease-expo group-hover:scale-[1.04]">
-          <ProjectMedia project={project} parallax={parallax} />
+        <div className="absolute inset-0 transition-transform duration-700 ease-expo group-hover:scale-[1.03]">
+          <ProjectMedia project={project} />
         </div>
         {project.award && (
           <span className="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-accent text-onaccent text-xs font-semibold">
@@ -118,7 +114,7 @@ function ProjectCard({ project, index, total }: { project: FeaturedProject; inde
       </motion.a>
 
       <div className="pt-5 sm:pt-6">
-        <div className="flex items-baseline justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+        <div className="flex items-baseline justify-between gap-4 font-mono text-xs uppercase tracking-[0.14em] text-muted">
           <span>
             {pad(index + 1)} / {pad(total)} — {categoryLabels[project.category]}
           </span>
@@ -162,7 +158,7 @@ function ProjectCard({ project, index, total }: { project: FeaturedProject; inde
             </li>
           ))}
         </ul>
-        <p className="mt-3 font-mono text-[11px] text-muted truncate">{project.tags.join(' / ')}</p>
+        <p className="mt-3 font-mono text-xs text-muted truncate">{project.tags.join(' / ')}</p>
       </div>
     </article>
   )
@@ -207,8 +203,7 @@ function HorizontalGallery() {
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] })
   const x = useTransform(scrollYProgress, [0, 1], [0, -distance])
-  const smoothX = useSpring(x, { stiffness: 90, damping: 24, mass: 0.4 })
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
+
   useMotionValueEvent(scrollYProgress, 'change', (v) =>
     setCurrent(Math.min(featuredProjects.length, Math.max(1, Math.ceil(v * featuredProjects.length)))),
   )
@@ -216,10 +211,10 @@ function HorizontalGallery() {
   return (
     <div ref={sectionRef} style={{ height: `calc(100vh + ${distance}px)` }} className="relative">
       <div className="sticky top-0 h-screen overflow-hidden flex flex-col justify-center">
-        <motion.div ref={trackRef} style={{ x: smoothX }} className="flex items-stretch gap-10 pl-[5vw] pr-[5vw] h-[min(76vh,740px)] mt-8">
+        <motion.div ref={trackRef} style={{ x }} className="will-change-transform flex items-stretch gap-10 pl-[5vw] pr-[5vw] h-[min(76vh,740px)] mt-8">
           <div className="w-[34vw] shrink-0 flex flex-col justify-center">
             <SectionTitle />
-            <p className="mt-10 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+            <p className="mt-10 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-muted">
               Kaydırmaya devam et
               <motion.span animate={{ x: [0, 10, 0] }} transition={{ duration: 1.6, repeat: Infinity }} aria-hidden="true">
                 <ArrowRight size={14} />
@@ -236,11 +231,11 @@ function HorizontalGallery() {
 
         {/* Track progress */}
         <div className="absolute bottom-8 left-[5vw] right-[5vw] flex items-center gap-6">
-          <span className="font-mono text-[11px] tabular-nums text-muted">
+          <span className="font-mono text-xs tabular-nums text-muted">
             {pad(current)} / {pad(featuredProjects.length)}
           </span>
           <div className="flex-1 h-px bg-line overflow-hidden">
-            <motion.div className="h-full bg-accent origin-left" style={{ scaleX: progress }} />
+            <motion.div className="h-full bg-accent origin-left" style={{ scaleX: scrollYProgress }} />
           </div>
         </div>
       </div>
@@ -284,7 +279,7 @@ export default function Projects() {
           <h3 className="font-display font-medium tracking-[-0.04em] text-4xl sm:text-6xl">
             Diğer <span className="font-serif italic font-normal tracking-normal">tamamlananlar</span>
           </h3>
-          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">{pad(otherProjects.length)} proje</span>
+          <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted">{pad(otherProjects.length)} proje</span>
         </Reveal>
 
         <ul className="border-t border-line">
@@ -304,15 +299,15 @@ export default function Projects() {
                 className="group relative grid grid-cols-[auto_1fr_auto] md:grid-cols-[3rem_1.1fr_1.6fr_1fr_auto] items-center gap-x-4 sm:gap-x-6 gap-y-1 py-5 sm:py-6 px-1 overflow-hidden"
               >
                 <span className="absolute inset-0 bg-accent origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-expo" aria-hidden="true" />
-                <span className="relative font-mono text-[11px] text-muted group-hover:text-onaccent transition-colors">{pad(i + 1)}</span>
+                <span className="relative font-mono text-xs text-muted group-hover:text-onaccent transition-colors">{pad(i + 1)}</span>
                 <span className="relative font-display font-medium tracking-tight text-xl sm:text-2xl group-hover:text-onaccent group-hover:translate-x-2 transition-all duration-500 ease-expo">
                   <span className="mr-2" aria-hidden="true">{project.emoji}</span>
                   {project.title}
                 </span>
                 <span className="relative hidden md:block text-sm text-muted group-hover:text-onaccent transition-colors">{project.description}</span>
-                <span className="relative hidden md:block font-mono text-[11px] text-muted group-hover:text-onaccent transition-colors">{project.tech}</span>
+                <span className="relative hidden md:block font-mono text-xs text-muted group-hover:text-onaccent transition-colors">{project.tech}</span>
                 <span className="relative flex items-center gap-3 group-hover:text-onaccent transition-colors">
-                  {project.live && <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.18em]">Canlı</span>}
+                  {project.live && <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-[0.18em]">Canlı</span>}
                   <ArrowUpRight size={20} className="transition-transform duration-500 ease-expo group-hover:rotate-45" />
                 </span>
                 <span className="relative col-span-3 md:hidden text-sm text-muted group-hover:text-onaccent transition-colors">{project.description}</span>

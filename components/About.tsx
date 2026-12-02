@@ -19,7 +19,7 @@ const facts = [
 ]
 
 function Word({ word, progress, range }: { word: string; progress: MotionValue<number>; range: [number, number] }) {
-  const opacity = useTransform(progress, range, [0.18, 1])
+  const opacity = useTransform(progress, range, [0.35, 1])
   const accent = highlight.has(word)
   return (
     <motion.span
@@ -38,7 +38,7 @@ export default function About() {
   const words = statement.split(' ')
 
   return (
-    <section id="hakkimda" data-tone="blue" className="relative py-32 sm:py-48">
+    <section id="hakkimda" data-tone="paper" className="relative py-32 sm:py-48">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-10">
         <Reveal>
           <p className="eyebrow mb-10">Hakkımda</p>
@@ -60,7 +60,7 @@ export default function About() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
             >
-              <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{label}</dt>
+              <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted">{label}</dt>
               <dd className="mt-2 font-medium">{value}</dd>
             </motion.div>
           ))}

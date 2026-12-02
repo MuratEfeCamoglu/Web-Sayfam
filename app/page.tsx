@@ -1,6 +1,5 @@
 import SmoothScroll from '@/components/motion/SmoothScroll'
 import Preloader from '@/components/motion/Preloader'
-import Cursor from '@/components/motion/Cursor'
 import ScrollProgress from '@/components/motion/ScrollProgress'
 import ToneShift from '@/components/motion/ToneShift'
 import Navbar from '@/components/Navbar'
@@ -22,7 +21,6 @@ export default function Home() {
   return (
     <SmoothScroll>
       <Preloader />
-      <Cursor />
       <ScrollProgress />
       <ToneShift />
       <Navbar />

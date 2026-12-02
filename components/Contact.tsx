@@ -22,7 +22,7 @@ export default function Contact() {
   const year = new Date().getFullYear()
 
   return (
-    <footer id="iletisim" ref={ref} data-tone="coral" className="relative overflow-hidden pt-32 sm:pt-44">
+    <footer id="iletisim" ref={ref} data-tone="ink" className="relative overflow-hidden pt-32 sm:pt-44">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-10">
         <p className="eyebrow">İletişim</p>
         <div className="mt-6 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-12">
@@ -38,8 +38,8 @@ export default function Contact() {
                 href="mailto:camoglumuratefe@gmail.com"
                 className="group relative grid place-items-center w-40 h-40 sm:w-52 sm:h-52 rounded-full bg-fg text-bg font-display font-medium text-lg text-center overflow-hidden"
               >
-                <span className="absolute inset-0 rounded-full bg-[#f2f0eb] scale-0 group-hover:scale-100 transition-transform duration-500 ease-expo" />
-                <span className="relative leading-tight group-hover:text-fg transition-colors">
+                <span className="absolute inset-0 rounded-full bg-accent scale-0 group-hover:scale-100 transition-transform duration-500 ease-expo" />
+                <span className="relative leading-tight group-hover:text-onaccent transition-colors">
                   E-posta
                   <br />
                   gönder ↗
@@ -76,7 +76,7 @@ export default function Contact() {
           </ul>
         </div>
 
-        <div className="mt-16 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between font-mono text-[11px] uppercase tracking-[0.14em]">
+        <div className="mt-16 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between font-mono text-xs uppercase tracking-[0.14em]">
           <p>© {year} Murat Efe Çamoğlu · Aydın, Türkiye</p>
           <a href="/cv.pdf" download className="link-draw self-start">
             CV indir (PDF) ↓

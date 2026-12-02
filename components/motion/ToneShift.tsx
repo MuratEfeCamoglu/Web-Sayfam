@@ -6,9 +6,6 @@ import { useEffect } from 'react'
 const toneBg: Record<string, string> = {
   paper: '#f2f0eb',
   ink: '#0e0e10',
-  blue: '#3b54ff',
-  lilac: '#e4defc',
-  coral: '#ff6a3d',
 }
 
 /**

@@ -88,7 +88,7 @@ export default function Journey() {
                 className="absolute -left-6 sm:-left-10 top-[calc(2rem+0.45em)] group-first:top-[0.45em] -translate-x-1/2 w-2.5 h-2.5 rounded-full border border-fg bg-bg group-hover:bg-accent group-hover:border-accent group-hover:scale-150 transition-all duration-500"
                 aria-hidden="true"
               />
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs uppercase tracking-[0.14em] text-muted">
                 <span>{item.period}</span>
                 <span>{item.kind}</span>
                 {item.current && <span className="px-2 py-0.5 rounded-full bg-accent text-onaccent normal-case tracking-normal">devam ediyor</span>}

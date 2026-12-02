@@ -38,7 +38,7 @@ export default function Skills() {
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: (i % 3) * 0.06 }}
             >
               <div className="md:col-span-4 flex items-baseline gap-4">
-                <span className="font-mono text-[11px] text-muted">0{i + 1}</span>
+                <span className="font-mono text-xs text-muted">0{i + 1}</span>
                 <h3 className="font-display font-medium tracking-[-0.03em] text-2xl sm:text-3xl transition-colors duration-300 group-hover:text-accent">
                   {group.category}
                 </h3>

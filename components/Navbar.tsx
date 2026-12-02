@@ -56,7 +56,7 @@ export default function Navbar() {
     <>
       <motion.header
         className={`fixed top-0 inset-x-0 z-[80] transition-[background-color,border-color] duration-500 border-b ${
-          scrolled && !isOpen ? 'bg-bg/75 backdrop-blur-xl border-line' : 'border-transparent'
+          scrolled && !isOpen ? 'bg-bg border-line' : 'border-transparent'
         }`}
         initial={false}
         animate={{ y: hidden ? '-100%' : '0%' }}
@@ -82,7 +82,7 @@ export default function Navbar() {
               return (
                 <li key={link.href}>
                   <a href={link.href} className={`group flex items-start gap-1.5 transition-colors ${isActive ? 'text-fg' : 'text-muted hover:text-fg'}`}>
-                    <span className="font-mono text-[10px] pt-0.5 opacity-60">0{i + 1}</span>
+                    <span className="font-mono text-[11px] pt-0.5 opacity-60">0{i + 1}</span>
                     <RollLink label={link.label} />
                     {isActive && (
                       <motion.span layoutId="nav-dot" className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />

@@ -42,7 +42,7 @@ const certificates: {
 
 export default function Certificates() {
   return (
-    <section id="sertifikalar" data-tone="lilac" className="py-28 sm:py-40">
+    <section id="sertifikalar" data-tone="paper" className="py-28 sm:py-40">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-10">
         <p className="eyebrow">Sertifikalar</p>
         <h2 className="mt-5 font-display font-medium tracking-[-0.05em] leading-[0.9] text-[clamp(3rem,6vw,5.5rem)]">
@@ -67,11 +67,11 @@ export default function Certificates() {
                 >
                   {/* Fill that rises on hover */}
                   <span className="absolute inset-0 bg-fg origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-expo" aria-hidden="true" />
-                  <span className="relative font-mono text-[11px] text-muted group-hover:text-bg transition-colors">0{i + 1}</span>
+                  <span className="relative font-mono text-xs text-muted group-hover:text-bg transition-colors">0{i + 1}</span>
                   <p className="relative min-w-0 font-display font-medium tracking-[-0.02em] text-lg sm:text-2xl leading-snug group-hover:text-bg group-hover:translate-x-2 transition-all duration-500 ease-expo">
                     {cert.title}
                   </p>
-                  <p className="relative hidden sm:block font-mono text-[11px] text-muted group-hover:text-bg transition-colors">
+                  <p className="relative hidden sm:block font-mono text-xs text-muted group-hover:text-bg transition-colors">
                     {cert.issuer}
                     {cert.date && <><br />{cert.date}</>}
                   </p>
@@ -87,7 +87,7 @@ export default function Certificates() {
                   ) : (
                     <span className="w-10" />
                   )}
-                  <p className="relative col-start-2 col-span-2 sm:hidden -mt-2 font-mono text-[11px] text-muted group-hover:text-bg transition-colors">
+                  <p className="relative col-start-2 col-span-2 sm:hidden -mt-2 font-mono text-xs text-muted group-hover:text-bg transition-colors">
                     {cert.issuer}
                     {cert.date && ` · ${cert.date}`}
                   </p>

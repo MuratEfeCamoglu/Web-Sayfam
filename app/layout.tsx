@@ -80,7 +80,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="tr" data-tone="paper" suppressHydrationWarning className={`${display.variable} ${serif.variable} ${body.variable} ${mono.variable}`}>
-      <body className="grain min-h-screen">{children}</body>
+      <body className="min-h-screen">{children}</body>
     </html>
   )
 }

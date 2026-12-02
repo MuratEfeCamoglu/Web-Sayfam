@@ -4,12 +4,9 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 
 // Total time the intro stays up; the hero waits for this (see INTRO_DELAY)
-const DURATION = 1300
+const DURATION = 900
 
-// The curtain is made of stacked tone bands that lift one after another — a preview of the palette
-const bands = ['#3b54ff', '#d4ff3a', '#ff6a3d']
-
-/** Counts 0 → 100, then lifts away in colored bands. */
+/** Counts 0 → 100, then lifts away like a curtain. */
 export default function Preloader() {
   const [count, setCount] = useState(0)
   const [done, setDone] = useState(false)
@@ -32,24 +29,13 @@ export default function Preloader() {
   return (
     <AnimatePresence>
       {!done && (
-        <motion.div className="fixed inset-0 z-[100] pointer-events-none" exit={{ opacity: 1 }} transition={{ duration: 1.1 }} aria-hidden="true">
-          {/* Bands underneath the main panel, revealed as it lifts */}
-          {bands.map((color, i) => (
-            <motion.div
-              key={color}
-              className="absolute inset-0"
-              style={{ backgroundColor: color, zIndex: bands.length - i }}
-              initial={{ y: 0 }}
-              exit={{ y: '-100%' }}
-              transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 0.08 * (i + 1) }}
-            />
-          ))}
+        <motion.div className="fixed inset-0 z-[100] pointer-events-none" exit={{ opacity: 1 }} transition={{ duration: 0.8 }} aria-hidden="true">
           <motion.div
             className="absolute inset-0 z-10 bg-[#0e0e10] text-[#f2f0eb] flex flex-col justify-between p-6 sm:p-10"
             exit={{ y: '-100%' }}
             transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
           >
-            <div className="flex justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-[#8d8d93]">
+            <div className="flex justify-between font-mono text-xs uppercase tracking-[0.18em] text-[#8d8d93]">
               <span>Murat Efe Çamoğlu</span>
               <span>Portfolyo · 2026</span>
             </div>
@@ -60,13 +46,13 @@ export default function Preloader() {
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               >
-                Merhaba<span className="font-serif italic text-[#d4ff3a]">.</span>
+                Merhaba<span className="font-serif italic text-[#8f9cff]">.</span>
               </motion.p>
               <span className="font-display font-medium tracking-tighter leading-none tabular-nums text-[clamp(4rem,14vw,12rem)]">
                 {count}
               </span>
             </div>
-            <div className="absolute left-0 bottom-0 h-px bg-[#d4ff3a]" style={{ width: `${count}%` }} />
+            <div className="absolute left-0 bottom-0 h-px bg-[#8f9cff]" style={{ width: `${count}%` }} />
           </motion.div>
         </motion.div>
       )}
@@ -74,4 +60,4 @@ export default function Preloader() {
   )
 }
 
-export const INTRO_DELAY = (DURATION + 500) / 1000
+export const INTRO_DELAY = (DURATION + 300) / 1000

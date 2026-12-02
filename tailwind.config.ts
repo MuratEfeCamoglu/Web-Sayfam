@@ -24,8 +24,8 @@ const config: Config = {
         fg: mix('--fg'),
         accent: mix('--accent'),
         onaccent: mix('--on-accent'),
-        muted: 'color-mix(in oklab, var(--fg) 58%, var(--bg))',
-        line: 'color-mix(in oklab, var(--fg) 14%, transparent)',
+        muted: 'color-mix(in oklab, var(--fg) 72%, var(--bg))',
+        line: 'color-mix(in oklab, var(--fg) 16%, transparent)',
         surface: 'color-mix(in oklab, var(--fg) 5%, var(--bg))',
       },
       transitionTimingFunction: {

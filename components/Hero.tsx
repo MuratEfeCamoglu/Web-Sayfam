@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
-import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import SplitText from '@/components/motion/SplitText'
 import Magnetic from '@/components/motion/Magnetic'
@@ -22,7 +22,6 @@ const stats = [
   { to: 2, suffix: '', label: 'staj deneyimi' },
 ]
 
-const badgeText = 'AŞAĞI KAYDIR · PROJELER · AŞAĞI KAYDIR · PROJELER · '
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null)
@@ -33,39 +32,18 @@ export default function Hero() {
   const titleY = useTransform(scrollYProgress, [0, 1], ['0%', '-18%'])
   const fade = useTransform(scrollYProgress, [0, 0.75], [1, 0])
 
-  // Soft accent glow that trails the pointer
-  const mx = useMotionValue(0.7)
-  const my = useMotionValue(0.35)
-  const gx = useSpring(useTransform(mx, (v) => `${v * 100}%`), { stiffness: 40, damping: 20 })
-  const gy = useSpring(useTransform(my, (v) => `${v * 100}%`), { stiffness: 40, damping: 20 })
-
   useEffect(() => {
     const id = setInterval(() => setRole((r) => (r + 1) % roles.length), 2800)
     return () => clearInterval(id)
   }, [])
-
-  const onMove = (e: React.MouseEvent) => {
-    const r = ref.current?.getBoundingClientRect()
-    if (!r) return
-    mx.set((e.clientX - r.left) / r.width)
-    my.set((e.clientY - r.top) / r.height)
-  }
 
   return (
     <section
       id="hero"
       ref={ref}
       data-tone="paper"
-      onMouseMove={onMove}
-      className="relative min-h-[100svh] flex flex-col justify-end overflow-hidden pt-28 pb-10 sm:pb-14"
+      className="relative min-h-[100svh] flex flex-col justify-end overflow-hidden pt-24 pb-10 sm:pb-14"
     >
-      {/* Pointer glow */}
-      <motion.div
-        className="pointer-events-none absolute -z-0 w-[60vw] h-[60vw] max-w-[820px] max-h-[820px] rounded-full bg-accent/25 blur-[120px]"
-        style={{ left: gx, top: gy, translateX: '-50%', translateY: '-50%' }}
-        aria-hidden="true"
-      />
-
       <motion.div style={{ opacity: fade }} className="relative w-full max-w-[1400px] mx-auto px-5 sm:px-10">
         {/* Top meta row */}
         <motion.div
@@ -79,7 +57,7 @@ export default function Hero() {
             href={`#${featuredProjects[0].slug}`}
             className="group inline-flex items-center gap-3 h-9 pl-1.5 pr-4 rounded-full border border-line text-sm hover:border-fg transition-colors"
           >
-            <span className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-accent text-onaccent text-[11px] font-semibold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-accent text-onaccent text-xs font-semibold uppercase tracking-wider">
               <span className="relative flex w-1.5 h-1.5">
                 <span className="absolute inset-0 rounded-full bg-current animate-ping" />
                 <span className="relative w-1.5 h-1.5 rounded-full bg-current" />
@@ -93,55 +71,38 @@ export default function Hero() {
           </a>
         </motion.div>
 
-        {/* Name — huge, with the portrait set inline like a word */}
-        <motion.h1
-          style={{ y: titleY }}
-          className="mt-10 sm:mt-14 font-display font-medium tracking-[-0.055em] leading-[0.86] text-[clamp(3.6rem,15.5vw,14.5rem)]"
-        >
-          <span className="flex items-center gap-[0.12em]">
-            <SplitText text="Murat Efe" delay={D + 0.05} />
-            <motion.span
-              className="relative inline-block h-[0.72em] w-[1.35em] rounded-full overflow-hidden bg-surface shrink-0"
-              initial={{ clipPath: 'inset(0 100% 0 0 round 999px)' }}
-              animate={{ clipPath: 'inset(0 0% 0 0 round 999px)' }}
-              transition={{ delay: D + 0.45, duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
-            >
-              <motion.span
+        {/* Name beside a full, uncropped portrait */}
+        <div className="mt-10 sm:mt-14 grid lg:grid-cols-12 gap-8 lg:gap-10 items-end">
+          <motion.div
+            className="relative lg:col-span-4 lg:order-2 w-44 sm:w-60 lg:w-full lg:max-w-[340px] lg:ml-auto"
+            initial={{ clipPath: 'inset(100% 0 0 0 round 24px)' }}
+            animate={{ clipPath: 'inset(0% 0 0 0 round 24px)' }}
+            transition={{ delay: D + 0.2, duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
+          >
+            <div className="relative aspect-square rounded-3xl overflow-hidden bg-surface">
+              <motion.div
                 className="absolute inset-0"
-                initial={{ scale: 1.5 }}
+                initial={{ scale: 1.25 }}
                 animate={{ scale: 1 }}
-                transition={{ delay: D + 0.45, duration: 1.4, ease }}
+                transition={{ delay: D + 0.2, duration: 1.4, ease }}
               >
-                <Image src="/profile.jpg" alt="Murat Efe Çamoğlu" fill sizes="(min-width: 1024px) 300px, 30vw" className="object-cover object-[50%_30%]" priority />
-              </motion.span>
-            </motion.span>
-          </span>
-          <span className="flex items-end justify-between gap-6">
-            <SplitText text="Çamoğlu" delay={D + 0.3} className="font-serif italic font-normal tracking-[-0.02em] text-accent pr-[0.06em]" />
+                <Image src="/profile.jpg" alt="Murat Efe Çamoğlu" fill sizes="(min-width: 1024px) 340px, 240px" className="object-cover" priority />
+              </motion.div>
+            </div>
+            <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-bg text-xs font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+              Aydın, TR
+            </span>
+          </motion.div>
 
-            {/* Spinning scroll badge */}
-            <motion.a
-              href="#projeler"
-              className="relative hidden sm:grid place-items-center shrink-0 w-[clamp(7rem,10vw,9.5rem)] h-[clamp(7rem,10vw,9.5rem)] mb-[0.12em] group"
-              initial={{ opacity: 0, scale: 0.6, rotate: -90 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              transition={{ delay: D + 0.9, duration: 1, ease }}
-              aria-label="Projelere kaydır"
-            >
-              <svg viewBox="0 0 200 200" className="absolute inset-0 w-full h-full animate-spin-slow" aria-hidden="true">
-                <defs>
-                  <path id="badge-ring" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" />
-                </defs>
-                <text className="fill-current font-mono" fontSize="13" letterSpacing="4.4">
-                  <textPath href="#badge-ring">{badgeText}</textPath>
-                </text>
-              </svg>
-              <span className="w-12 h-12 rounded-full bg-fg text-bg grid place-items-center transition-transform duration-500 ease-expo group-hover:scale-125">
-                <ArrowDown size={18} className="group-hover:translate-y-0.5 transition-transform" />
-              </span>
-            </motion.a>
-          </span>
-        </motion.h1>
+          <motion.h1
+            style={{ y: titleY }}
+            className="lg:col-span-8 lg:order-1 font-display font-medium tracking-[-0.05em] leading-[0.9] text-[clamp(3.2rem,11vw,10.5rem)]"
+          >
+            <SplitText text="Murat Efe" delay={D + 0.05} className="block" />
+            <SplitText text="Çamoğlu" delay={D + 0.3} className="block font-serif italic font-normal tracking-[-0.02em] text-accent" />
+          </motion.h1>
+        </div>
 
         {/* Bottom row */}
         <motion.div

@@ -20,7 +20,7 @@
 @property --accent {
   syntax: '<color>';
   inherits: true;
-  initial-value: #3b54ff;
+  initial-value: #2f45e0;
 }
 @property --on-accent {
   syntax: '<color>';
@@ -31,69 +31,37 @@
 :root {
   --bg: #f2f0eb;
   --fg: #111111;
-  --accent: #3b54ff;
+  --accent: #2f45e0;
   --on-accent: #ffffff;
   transition:
-    --bg 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    --fg 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    --accent 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    --on-accent 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    --bg 0.6s ease,
+    --fg 0.6s ease,
+    --accent 0.6s ease,
+    --on-accent 0.6s ease;
 }
 
-/* Kağıt — warm off-white, electric blue accent */
+/* Açık — warm off-white, blue accent */
 :root[data-tone='paper'] {
   --bg: #f2f0eb;
   --fg: #111111;
-  --accent: #3b54ff;
+  --accent: #2f45e0;
   --on-accent: #ffffff;
 }
-/* Mürekkep — near black, acid lime accent */
+/* Koyu — near black, the same blue lifted for contrast */
 :root[data-tone='ink'] {
   --bg: #0e0e10;
   --fg: #f2f0eb;
-  --accent: #d4ff3a;
+  --accent: #8f9cff;
   --on-accent: #0e0e10;
-}
-/* Elektrik — saturated blue, lime accent */
-:root[data-tone='blue'] {
-  --bg: #3b54ff;
-  --fg: #f6f5ff;
-  --accent: #d4ff3a;
-  --on-accent: #111111;
-}
-/* Lila — soft lavender, blue accent */
-:root[data-tone='lilac'] {
-  --bg: #e4defc;
-  --fg: #16132b;
-  --accent: #3b54ff;
-  --on-accent: #ffffff;
-}
-/* Mercan — warm coral, ink accent */
-:root[data-tone='coral'] {
-  --bg: #ff6a3d;
-  --fg: #140d0a;
-  --accent: #140d0a;
-  --on-accent: #ff6a3d;
 }
 
 /* ============================
    Base
    ============================ */
 html {
-  scroll-padding-top: 96px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
   overflow-x: clip; /* clip (not hidden) keeps position: sticky working */
-}
-
-/* Lenis smooth scrolling */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
 }
 
 body {
@@ -114,21 +82,9 @@ body {
   border-radius: 6px;
 }
 
-/* Very fine grain — keeps flat color fields from looking digital */
-.grain::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.045;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 /* Small uppercase section label with a leading tick */
 .eyebrow {
-  @apply inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted;
+  @apply inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] text-muted;
 }
 .eyebrow::before {
   content: '';
@@ -153,14 +109,10 @@ body {
   color: transparent;
 }
 
-/* Hide the custom cursor on touch devices */
-@media (hover: none) {
-  .cursor-layer {
-    display: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   :root {
     transition: none;
   }
