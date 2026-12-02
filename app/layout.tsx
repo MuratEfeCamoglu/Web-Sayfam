@@ -1,13 +1,22 @@
 import type { Metadata, Viewport } from 'next'
-import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from 'next/font/google'
+import { Inter_Tight, Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 
-// Display: bold, highly legible headlines
-const display = Plus_Jakarta_Sans({
+// Display: tight, modern grotesk for big headlines
+const display = Inter_Tight({
   subsets: ['latin', 'latin-ext'],
   display: 'swap',
   variable: '--font-display',
-  weight: ['600', '700', '800'],
+  weight: ['400', '500', '600', '700'],
+})
+
+// Accent: italic serif for single emphasized words
+const serif = Instrument_Serif({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  variable: '--font-serif',
+  weight: '400',
+  style: ['normal', 'italic'],
 })
 
 // Body: the most readable screen sans
@@ -61,7 +70,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#060913',
+  themeColor: '#f2f0eb',
 }
 
 export default function RootLayout({
@@ -70,7 +79,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="tr" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="tr" data-tone="paper" suppressHydrationWarning className={`${display.variable} ${serif.variable} ${body.variable} ${mono.variable}`}>
       <body className="grain min-h-screen">{children}</body>
     </html>
   )

@@ -3,6 +3,80 @@
 @tailwind utilities;
 
 /* ============================
+   Tone system
+   Registered properties can be transitioned, so switching data-tone on <html>
+   cross-fades every color on the page at once.
+   ============================ */
+@property --bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f2f0eb;
+}
+@property --fg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #111111;
+}
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #3b54ff;
+}
+@property --on-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+:root {
+  --bg: #f2f0eb;
+  --fg: #111111;
+  --accent: #3b54ff;
+  --on-accent: #ffffff;
+  transition:
+    --bg 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --fg 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --accent 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    --on-accent 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Kağıt — warm off-white, electric blue accent */
+:root[data-tone='paper'] {
+  --bg: #f2f0eb;
+  --fg: #111111;
+  --accent: #3b54ff;
+  --on-accent: #ffffff;
+}
+/* Mürekkep — near black, acid lime accent */
+:root[data-tone='ink'] {
+  --bg: #0e0e10;
+  --fg: #f2f0eb;
+  --accent: #d4ff3a;
+  --on-accent: #0e0e10;
+}
+/* Elektrik — saturated blue, lime accent */
+:root[data-tone='blue'] {
+  --bg: #3b54ff;
+  --fg: #f6f5ff;
+  --accent: #d4ff3a;
+  --on-accent: #111111;
+}
+/* Lila — soft lavender, blue accent */
+:root[data-tone='lilac'] {
+  --bg: #e4defc;
+  --fg: #16132b;
+  --accent: #3b54ff;
+  --on-accent: #ffffff;
+}
+/* Mercan — warm coral, ink accent */
+:root[data-tone='coral'] {
+  --bg: #ff6a3d;
+  --fg: #140d0a;
+  --accent: #140d0a;
+  --on-accent: #ff6a3d;
+}
+
+/* ============================
    Base
    ============================ */
 html {
@@ -23,50 +97,59 @@ html.lenis body {
 }
 
 body {
-  @apply bg-night text-snow font-sans antialiased;
+  background-color: var(--bg);
+  color: var(--fg);
+  @apply font-sans antialiased;
   overflow-x: clip;
 }
 
 ::selection {
-  background: #13b9fd;
-  color: #060913;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 :focus-visible {
-  outline: 2px solid #13b9fd;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
-/* Fine film grain over everything — keeps big gradients from banding */
+/* Very fine grain — keeps flat color fields from looking digital */
 .grain::after {
   content: '';
   position: fixed;
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.06;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Gradient text in the Flutter blues */
-.text-fluid {
-  background: linear-gradient(100deg, #13b9fd 0%, #6fd8ff 35%, #0553b1 70%, #13b9fd 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: fluid-shift 6s ease-in-out infinite alternate;
+/* Small uppercase section label with a leading tick */
+.eyebrow {
+  @apply inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted;
 }
-@keyframes fluid-shift {
-  to {
-    background-position: 100% center;
-  }
+.eyebrow::before {
+  content: '';
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+}
+
+/* Underline that draws in from the left on hover */
+.link-draw {
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0% 1px;
+  transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-draw:hover,
+.group:hover .link-draw {
+  background-size: 100% 1px;
 }
 
 /* Outlined display text */
 .text-outline {
-  -webkit-text-stroke: 1.5px rgba(238, 243, 250, 0.35);
+  -webkit-text-stroke: 1px color-mix(in oklab, var(--fg) 35%, transparent);
   color: transparent;
 }
 
@@ -78,8 +161,11 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .text-fluid,
-  .animate-marquee {
+  :root {
+    transition: none;
+  }
+  .animate-marquee,
+  .animate-spin-slow {
     animation: none !important;
   }
 }

@@ -2,10 +2,9 @@
 
 import { useRef } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
-import { Briefcase, GraduationCap } from 'lucide-react'
 import SplitText from '@/components/motion/SplitText'
 
-// Experience and education in one reverse-chronological timeline
+// Experience and education in one reverse-chronological list
 const entries: {
   period: string
   kind: 'Staj' | 'Eğitim'
@@ -39,8 +38,7 @@ const entries: {
     place: 'Balıkesir Üniversitesi',
     role: 'Bilgisayar Mühendisliği',
     location: 'Balıkesir',
-    description:
-      'Yazılım geliştirme, nesne yönelimli programlama, veritabanı yönetimi ve sistem tasarımı. Şu an son sınıftayım.',
+    description: 'Yazılım geliştirme, nesne yönelimli programlama, veritabanı yönetimi ve sistem tasarımı. Şu an son sınıftayım.',
     current: true,
   },
   {
@@ -55,61 +53,55 @@ const entries: {
 
 export default function Journey() {
   const ref = useRef<HTMLOListElement>(null)
-  // The timeline line draws itself as you scroll through it
+  // A hairline draws down the left edge as you scroll through the list
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.75', 'end 0.6'] })
   const scaleY = useSpring(scrollYProgress, { stiffness: 100, damping: 25 })
 
   return (
-    <section id="yol" className="relative py-24 sm:py-32 bg-deep/50 border-y border-white/10">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        <p className="text-sm font-bold uppercase tracking-[0.12em] text-sky">Özgeçmiş</p>
-        <h2 className="mt-3 font-display font-extrabold tracking-tight leading-none text-[clamp(2.6rem,7vw,5.5rem)]">
-          <SplitText text="Deneyim & eğitim" inView />
-        </h2>
+    <section id="yol" data-tone="paper" className="relative py-28 sm:py-40">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-10 grid lg:grid-cols-12 gap-12">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-32">
+            <p className="eyebrow">Özgeçmiş</p>
+            <h2 className="mt-5 font-display font-medium tracking-[-0.05em] leading-[0.9] text-[clamp(3rem,6vw,5.5rem)]">
+              <SplitText text="Deneyim" inView />
+              <br />
+              <SplitText text="& eğitim" inView delay={0.15} className="font-serif italic font-normal tracking-[-0.02em] text-accent" />
+            </h2>
+          </div>
+        </div>
 
-        <ol ref={ref} className="relative mt-16 pl-10 sm:pl-14">
-          <span className="absolute left-[15px] sm:left-[23px] top-2 bottom-2 w-[2px] bg-white/10" aria-hidden="true" />
-          <motion.span
-            className="absolute left-[15px] sm:left-[23px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-sky via-flutter to-coral origin-top"
-            style={{ scaleY }}
-            aria-hidden="true"
-          />
+        <ol ref={ref} className="relative lg:col-span-8 pl-6 sm:pl-10">
+          <span className="absolute left-0 top-0 bottom-0 w-px bg-line" aria-hidden="true" />
+          <motion.span className="absolute left-0 top-0 bottom-0 w-px bg-accent origin-top" style={{ scaleY }} aria-hidden="true" />
 
-          {entries.map((item, i) => {
-            const Icon = item.kind === 'Staj' ? Briefcase : GraduationCap
-            return (
-              <motion.li
-                key={item.place}
-                className="relative pb-14 last:pb-0"
-                initial={{ opacity: 0, x: 60 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.5 }}
-                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.05 * i }}
-              >
-                <motion.span
-                  className="absolute -left-10 sm:-left-14 top-0 w-8 h-8 sm:w-12 sm:h-12 rounded-full bg-night border border-sky/50 flex items-center justify-center text-sky"
-                  initial={{ scale: 0 }}
-                  whileInView={{ scale: 1 }}
-                  viewport={{ once: true, amount: 0.8 }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 15, delay: 0.2 }}
-                >
-                  <Icon size={16} />
-                </motion.span>
-
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="font-mono text-sm text-sky">{item.period}</span>
-                  {item.current && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 text-xs font-semibold">devam ediyor</span>
-                  )}
-                </div>
-                <h3 className="mt-2 font-display font-extrabold text-2xl sm:text-4xl tracking-tight">{item.place}</h3>
-                <p className="mt-1 text-snow/80 font-semibold">
-                  {item.role} · {item.location}
-                </p>
-                <p className="mt-3 text-mist leading-relaxed max-w-2xl">{item.description}</p>
-              </motion.li>
-            )
-          })}
+          {entries.map((item, i) => (
+            <motion.li
+              key={item.place}
+              className="group relative py-8 first:pt-0 border-b border-line last:border-b-0"
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.05 * i }}
+            >
+              <span
+                className="absolute -left-6 sm:-left-10 top-[calc(2rem+0.45em)] group-first:top-[0.45em] -translate-x-1/2 w-2.5 h-2.5 rounded-full border border-fg bg-bg group-hover:bg-accent group-hover:border-accent group-hover:scale-150 transition-all duration-500"
+                aria-hidden="true"
+              />
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                <span>{item.period}</span>
+                <span>{item.kind}</span>
+                {item.current && <span className="px-2 py-0.5 rounded-full bg-accent text-onaccent normal-case tracking-normal">devam ediyor</span>}
+              </div>
+              <h3 className="mt-3 font-display font-medium tracking-[-0.04em] text-3xl sm:text-5xl transition-transform duration-500 ease-expo group-hover:translate-x-2">
+                {item.place}
+              </h3>
+              <p className="mt-2 font-medium">
+                {item.role} <span className="text-muted">· {item.location}</span>
+              </p>
+              <p className="mt-3 text-muted leading-relaxed max-w-2xl">{item.description}</p>
+            </motion.li>
+          ))}
         </ol>
       </div>
     </section>

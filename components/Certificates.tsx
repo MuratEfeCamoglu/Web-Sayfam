@@ -42,48 +42,55 @@ const certificates: {
 
 export default function Certificates() {
   return (
-    <section id="sertifikalar" className="py-24 sm:py-32 bg-deep/50 border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <p className="text-sm font-bold uppercase tracking-[0.12em] text-sky">Sertifikalar</p>
-        <h2 className="mt-3 font-display font-extrabold tracking-tight leading-none text-[clamp(2.6rem,7vw,5.5rem)]">
-          <SplitText text="Belgeler & ödüller" inView />
+    <section id="sertifikalar" data-tone="lilac" className="py-28 sm:py-40">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-10">
+        <p className="eyebrow">Sertifikalar</p>
+        <h2 className="mt-5 font-display font-medium tracking-[-0.05em] leading-[0.9] text-[clamp(3rem,6vw,5.5rem)]">
+          <SplitText text="Belgeler" inView /> <SplitText text="& ödüller" inView delay={0.12} className="font-serif italic font-normal tracking-[-0.02em] text-accent" />
         </h2>
 
-        <ul className="mt-14 border-t border-white/10">
+        <ul className="mt-16 border-t border-fg">
           {certificates.map((cert, i) => {
             const Tag = cert.link ? 'a' : 'div'
             return (
               <motion.li
                 key={cert.title}
-                className="border-b border-white/10"
+                className="border-b border-line"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: i * 0.06 }}
               >
                 <Tag
-                  {...(cert.link ? { href: cert.link, target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="group relative flex items-center justify-between gap-6 py-6 px-2 overflow-hidden"
+                  {...(cert.link ? { href: cert.link, target: '_blank', rel: 'noopener noreferrer', 'data-cursor': 'PDF' } : {})}
+                  className="group relative grid grid-cols-[2rem_1fr_auto] sm:grid-cols-[3rem_1fr_14rem_auto] items-center gap-4 py-6 sm:py-7 px-1 overflow-hidden"
                 >
-                  {/* Fill that sweeps in from the left on hover */}
-                  <span className="absolute inset-0 bg-gradient-to-r from-sky/15 to-transparent -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" aria-hidden="true" />
-                  <div className="relative min-w-0 group-hover:translate-x-3 transition-transform duration-500">
-                    <p className="font-display font-bold text-lg sm:text-2xl leading-snug">{cert.title}</p>
-                    <p className="mt-1 font-mono text-xs text-mist">
-                      {cert.issuer}
-                      {cert.date && ` · ${cert.date}`}
-                    </p>
-                  </div>
+                  {/* Fill that rises on hover */}
+                  <span className="absolute inset-0 bg-fg origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-expo" aria-hidden="true" />
+                  <span className="relative font-mono text-[11px] text-muted group-hover:text-bg transition-colors">0{i + 1}</span>
+                  <p className="relative min-w-0 font-display font-medium tracking-[-0.02em] text-lg sm:text-2xl leading-snug group-hover:text-bg group-hover:translate-x-2 transition-all duration-500 ease-expo">
+                    {cert.title}
+                  </p>
+                  <p className="relative hidden sm:block font-mono text-[11px] text-muted group-hover:text-bg transition-colors">
+                    {cert.issuer}
+                    {cert.date && <><br />{cert.date}</>}
+                  </p>
                   {cert.award ? (
-                    <span className="relative shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-coral/15 text-coral text-sm font-bold">
-                      <Trophy size={15} />
+                    <span className="relative inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-accent text-onaccent text-sm font-semibold">
+                      <Trophy size={14} />
                       2.
                     </span>
                   ) : cert.link ? (
-                    <span className="relative shrink-0 w-11 h-11 rounded-full border border-white/15 flex items-center justify-center group-hover:bg-sky group-hover:text-night group-hover:border-sky transition-colors">
-                      <ArrowUpRight size={18} className="group-hover:rotate-45 transition-transform" />
+                    <span className="relative w-10 h-10 rounded-full border border-line grid place-items-center group-hover:bg-accent group-hover:text-onaccent group-hover:border-accent transition-colors">
+                      <ArrowUpRight size={17} className="group-hover:rotate-45 transition-transform duration-500" />
                     </span>
-                  ) : null}
+                  ) : (
+                    <span className="w-10" />
+                  )}
+                  <p className="relative col-start-2 col-span-2 sm:hidden -mt-2 font-mono text-[11px] text-muted group-hover:text-bg transition-colors">
+                    {cert.issuer}
+                    {cert.date && ` · ${cert.date}`}
+                  </p>
                 </Tag>
               </motion.li>
             )

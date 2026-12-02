@@ -4,10 +4,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-
 import { useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 
-/**
- * Floating "Back to Top" button with a ring that fills as the page is read.
- * Appears after scrolling down 600px.
- */
+/** Floating "back to top" button with a ring that fills as the page is read. Appears after 600px. */
 export default function BackToTop() {
   const { scrollY, scrollYProgress } = useScroll()
   const [visible, setVisible] = useState(false)
@@ -19,16 +16,16 @@ export default function BackToTop() {
         <motion.a
           href="#hero"
           aria-label="Sayfanın başına dön"
-          className="fixed bottom-5 right-5 z-[65] w-14 h-14 rounded-full bg-deep/80 backdrop-blur border border-white/10 flex items-center justify-center hover:text-sky transition-colors"
+          className="group fixed bottom-5 right-5 z-[65] w-12 h-12 rounded-full bg-fg text-bg grid place-items-center"
           initial={{ opacity: 0, scale: 0.5, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.5, y: 20 }}
           transition={{ type: 'spring', stiffness: 300, damping: 22 }}
         >
-          <svg className="absolute inset-0 -rotate-90" viewBox="0 0 56 56" aria-hidden="true">
-            <motion.circle cx="28" cy="28" r="26" fill="none" stroke="#13B9FD" strokeWidth="2" style={{ pathLength: scrollYProgress }} />
+          <svg className="absolute -inset-1.5 w-[calc(100%+12px)] h-[calc(100%+12px)] -rotate-90" viewBox="0 0 60 60" aria-hidden="true">
+            <motion.circle cx="30" cy="30" r="28" fill="none" stroke="var(--accent)" strokeWidth="2" style={{ pathLength: scrollYProgress }} />
           </svg>
-          <ArrowUp size={18} />
+          <ArrowUp size={17} className="group-hover:-translate-y-0.5 transition-transform" />
         </motion.a>
       )}
     </AnimatePresence>

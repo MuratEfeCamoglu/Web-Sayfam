@@ -11,12 +11,12 @@ export default function SplitText({
   className = '',
   letterClassName = '',
   delay = 0,
-  stagger = 0.035,
+  stagger = 0.03,
   inView = false,
 }: {
   text: string
   className?: string
-  letterClassName?: string // e.g. gradient text, which must be applied per letter
+  letterClassName?: string
   delay?: number
   stagger?: number
   inView?: boolean // animate when scrolled into view instead of on mount
@@ -31,18 +31,15 @@ export default function SplitText({
   return (
     <motion.span className={className} aria-label={text} {...trigger}>
       {words.map((word, w) => (
-        <span key={w} className="inline-block whitespace-nowrap overflow-hidden align-bottom pt-[0.06em] -mt-[0.06em] pb-[0.22em] -mb-[0.22em]" aria-hidden="true">
+        <span key={w} className="inline-block whitespace-nowrap overflow-hidden align-bottom pt-[0.08em] -mt-[0.08em] pb-[0.2em] -mb-[0.2em]" aria-hidden="true">
           {word.split('').map((char) => {
             const i = index++
             return (
               <motion.span
                 key={i}
                 className={`inline-block ${letterClassName}`}
-                variants={{
-                  hidden: { y: '110%', rotate: 8 },
-                  show: { y: '0%', rotate: 0 },
-                }}
-                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: delay + i * stagger }}
+                variants={{ hidden: { y: '115%' }, show: { y: '0%' } }}
+                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: delay + i * stagger }}
               >
                 {char}
               </motion.span>

@@ -16,84 +16,82 @@ const links = [
 export default function Contact() {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] })
-  // Giant background word slides in from the right as the section arrives
-  const bgX = useTransform(scrollYProgress, [0, 1], ['30%', '-5%'])
+  // Giant footer word slides in from the right as the section arrives
+  const bgX = useTransform(scrollYProgress, [0, 1], ['25%', '0%'])
+  const circleRotate = useTransform(scrollYProgress, [0, 1], [-60, 0])
   const year = new Date().getFullYear()
 
   return (
-    <footer id="iletisim" ref={ref} className="relative overflow-hidden pt-28 sm:pt-40 pb-10">
-      <div className="absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-flutter/40 via-flutter/10 to-transparent -z-10" aria-hidden="true" />
-      <motion.p
-        style={{ x: bgX }}
-        className="absolute bottom-24 left-0 whitespace-nowrap font-display font-extrabold text-[22vw] leading-none text-outline opacity-40 -z-10 select-none"
-        aria-hidden="true"
-      >
-        merhaba
-      </motion.p>
+    <footer id="iletisim" ref={ref} data-tone="coral" className="relative overflow-hidden pt-32 sm:pt-44">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-10">
+        <p className="eyebrow">İletişim</p>
+        <div className="mt-6 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-12">
+          <h2 className="font-display font-medium tracking-[-0.055em] leading-[0.88] text-[clamp(3.4rem,10vw,10rem)]">
+            <SplitText text="Birlikte" inView />
+            <br />
+            <SplitText text="çalışalım." inView delay={0.2} className="font-serif italic font-normal tracking-[-0.02em]" />
+          </h2>
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <p className="text-sm font-bold uppercase tracking-[0.12em] text-sky">İletişim</p>
-        <h2 className="mt-4 font-display font-extrabold tracking-tight leading-[0.95] text-[clamp(2.8rem,9vw,8rem)]">
-          <SplitText text="Birlikte" inView />
-          <br />
-          <SplitText text="çalışalım." inView delay={0.2} letterClassName="text-fluid" />
-        </h2>
-
-        <div className="mt-14 flex flex-col lg:flex-row lg:items-center gap-12 lg:gap-20">
-          <Magnetic strength={0.25}>
-            <a
-              href="mailto:camoglumuratefe@gmail.com"
-              className="group relative flex items-center justify-center w-44 h-44 sm:w-56 sm:h-56 rounded-full bg-sky text-night font-display font-extrabold text-xl text-center overflow-hidden"
-            >
-              <span className="absolute inset-0 rounded-full bg-coral scale-0 group-hover:scale-100 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" />
-              <span className="relative leading-tight">
-                E-posta
-                <br />
-                gönder
-              </span>
-            </a>
-          </Magnetic>
-
-          <div className="space-y-6">
-            <p className="text-lg text-mist max-w-md">
-              Staj, yeni mezun pozisyonları ve proje iş birlikleri için yazabilirsiniz.
-            </p>
-            <a
-              href="mailto:camoglumuratefe@gmail.com"
-              className="group inline-flex items-center gap-2 font-display font-bold text-xl sm:text-3xl break-all"
-            >
-              <span className="bg-[linear-gradient(currentColor,currentColor)] bg-no-repeat bg-[length:0%_2px] bg-left-bottom group-hover:bg-[length:100%_2px] transition-[background-size] duration-500">
-                camoglumuratefe@gmail.com
-              </span>
-              <ArrowUpRight className="shrink-0 text-sky group-hover:rotate-45 transition-transform" />
-            </a>
-            <ul className="flex flex-wrap gap-3">
-              {links.map(({ icon: Icon, label, href }) => (
-                <li key={label}>
-                  <Magnetic strength={0.4}>
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 h-12 px-5 rounded-full border border-white/15 bg-night/40 backdrop-blur font-semibold hover:border-sky hover:text-sky transition-colors"
-                    >
-                      <Icon size={17} />
-                      {label}
-                    </a>
-                  </Magnetic>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <motion.div style={{ rotate: circleRotate }} className="self-start lg:self-auto">
+            <Magnetic strength={0.25}>
+              <a
+                href="mailto:camoglumuratefe@gmail.com"
+                className="group relative grid place-items-center w-40 h-40 sm:w-52 sm:h-52 rounded-full bg-fg text-bg font-display font-medium text-lg text-center overflow-hidden"
+              >
+                <span className="absolute inset-0 rounded-full bg-[#f2f0eb] scale-0 group-hover:scale-100 transition-transform duration-500 ease-expo" />
+                <span className="relative leading-tight group-hover:text-fg transition-colors">
+                  E-posta
+                  <br />
+                  gönder ↗
+                </span>
+              </a>
+            </Magnetic>
+          </motion.div>
         </div>
 
-        <div className="mt-32 pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-sm text-mist">
+        <div className="mt-20 pt-8 border-t border-fg grid gap-8 md:grid-cols-2">
+          <div className="space-y-3">
+            <p className="text-lg max-w-md">Staj, yeni mezun pozisyonları ve proje iş birlikleri için yazabilirsiniz.</p>
+            <a href="mailto:camoglumuratefe@gmail.com" className="group inline-flex items-center gap-2 font-display font-medium tracking-tight text-xl sm:text-3xl break-all">
+              <span className="link-draw">camoglumuratefe@gmail.com</span>
+              <ArrowUpRight className="shrink-0 group-hover:rotate-45 transition-transform duration-500" />
+            </a>
+          </div>
+          <ul className="flex flex-wrap md:justify-end items-start gap-3">
+            {links.map(({ icon: Icon, label, href }) => (
+              <li key={label}>
+                <Magnetic strength={0.4}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 h-12 px-5 rounded-full border border-fg font-medium hover:bg-fg hover:text-bg transition-colors duration-300"
+                  >
+                    <Icon size={17} />
+                    {label}
+                  </a>
+                </Magnetic>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-16 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between font-mono text-[11px] uppercase tracking-[0.14em]">
           <p>© {year} Murat Efe Çamoğlu · Aydın, Türkiye</p>
-          <a href="/cv.pdf" download className="hover:text-snow transition-colors">
+          <a href="/cv.pdf" download className="link-draw self-start">
             CV indir (PDF) ↓
           </a>
         </div>
       </div>
+
+      {/* Oversized sign-off word */}
+      <motion.p
+        style={{ x: bgX }}
+        className="mt-10 whitespace-nowrap font-display font-medium tracking-[-0.06em] text-[24vw] leading-[0.78] select-none -mb-[0.08em]"
+        aria-hidden="true"
+      >
+        merhaba<span className="font-serif italic font-normal">.</span>
+      </motion.p>
     </footer>
   )
 }
