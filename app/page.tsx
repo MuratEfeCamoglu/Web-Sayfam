@@ -1,8 +1,7 @@
 import SmoothScroll from '@/components/motion/SmoothScroll'
 import Preloader from '@/components/motion/Preloader'
 import ScrollProgress from '@/components/motion/ScrollProgress'
-import ToneShift from '@/components/motion/ToneShift'
-import CodeCursor from '@/components/motion/CodeCursor'
+import Cursor from '@/components/motion/Cursor'
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import Marquee from '@/components/Marquee'
@@ -23,8 +22,7 @@ export default function Home() {
     <SmoothScroll>
       <Preloader />
       <ScrollProgress />
-      <ToneShift />
-      <CodeCursor />
+      <Cursor />
       <Navbar />
 
       <main>

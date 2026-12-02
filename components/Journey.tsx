@@ -58,7 +58,7 @@ export default function Journey() {
   const scaleY = useSpring(scrollYProgress, { stiffness: 100, damping: 25 })
 
   return (
-    <section id="yol" data-tone="paper" className="relative py-28 sm:py-40">
+    <section id="yol" className="relative py-28 sm:py-40 bg-surface/60 border-y border-line">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-10 grid lg:grid-cols-12 gap-12">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">

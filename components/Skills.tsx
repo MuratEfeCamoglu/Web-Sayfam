@@ -1,32 +1,158 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import type { LucideIcon } from 'lucide-react'
+import { Layers, Boxes, Route, WifiOff, Database, Webhook, Cpu, ScanText, Apple, FlaskConical, MonitorPlay } from 'lucide-react'
+import {
+  siFlutter,
+  siDart,
+  siAndroid,
+  siDotnet,
+  siSharp,
+  siFastapi,
+  siRabbitmq,
+  siDocker,
+  siPostgresql,
+  siSqlite,
+  siRedis,
+  siFirebase,
+  siSupabase,
+  siSqlalchemy,
+  siPandas,
+  siScikitlearn,
+  siTypescript,
+  siReact,
+  siNextdotjs,
+  siVite,
+  siTailwindcss,
+  siReactquery,
+  siGooglegemini,
+  siBluetooth,
+  siThemoviedatabase,
+  siPytest,
+  siVitest,
+  siK6,
+  siGithubactions,
+  siOpentelemetry,
+  siGit,
+  type SimpleIcon,
+} from 'simple-icons'
 import SplitText from '@/components/motion/SplitText'
 
-const skillGroups = [
-  { category: 'Mobil', skills: ['Flutter', 'Dart', 'Android', 'Riverpod', 'Provider', 'BLoC / Cubit', 'go_router', 'Offline-first mimari'] },
-  { category: 'Backend', skills: ['C# / .NET 10', 'ASP.NET Core', 'EF Core', 'FastAPI', 'Dart shelf', 'REST API', 'RabbitMQ', 'Docker'] },
-  { category: 'Veri & veritabanı', skills: ['PostgreSQL', 'SQLite', 'Redis', 'Firebase', 'Supabase', 'SQLAlchemy', 'pandas', 'scikit-learn'] },
-  { category: 'Web arayüzü', skills: ['TypeScript', 'React', 'Next.js', 'Vite', 'Tailwind CSS', 'TanStack Query'] },
-  { category: 'Yapay zekâ & entegrasyon', skills: ['Google Gemini', 'Groq (LLM)', 'Google ML Kit', 'Bluetooth & BLE', 'OpenFoodFacts', 'TMDB'] },
-  { category: 'Test & araçlar', skills: ['xUnit', 'pytest', 'Vitest', 'Playwright', 'k6', 'GitHub Actions', 'OpenTelemetry', 'Git'] },
+// A skill shows a brand mark (simple-icons) when one exists, otherwise a generic line icon
+type Skill = { name: string; brand?: SimpleIcon; icon?: LucideIcon }
+
+const skillGroups: { category: string; skills: Skill[] }[] = [
+  {
+    category: 'Mobil',
+    skills: [
+      { name: 'Flutter', brand: siFlutter },
+      { name: 'Dart', brand: siDart },
+      { name: 'Android', brand: siAndroid },
+      { name: 'Riverpod', icon: Layers },
+      { name: 'Provider', icon: Boxes },
+      { name: 'BLoC / Cubit', icon: Boxes },
+      { name: 'go_router', icon: Route },
+      { name: 'Offline-first mimari', icon: WifiOff },
+    ],
+  },
+  {
+    category: 'Backend',
+    skills: [
+      { name: 'C# / .NET 10', brand: siDotnet },
+      { name: 'ASP.NET Core', brand: siSharp },
+      { name: 'EF Core', icon: Database },
+      { name: 'FastAPI', brand: siFastapi },
+      { name: 'Dart shelf', brand: siDart },
+      { name: 'REST API', icon: Webhook },
+      { name: 'RabbitMQ', brand: siRabbitmq },
+      { name: 'Docker', brand: siDocker },
+    ],
+  },
+  {
+    category: 'Veri & veritabanı',
+    skills: [
+      { name: 'PostgreSQL', brand: siPostgresql },
+      { name: 'SQLite', brand: siSqlite },
+      { name: 'Redis', brand: siRedis },
+      { name: 'Firebase', brand: siFirebase },
+      { name: 'Supabase', brand: siSupabase },
+      { name: 'SQLAlchemy', brand: siSqlalchemy },
+      { name: 'pandas', brand: siPandas },
+      { name: 'scikit-learn', brand: siScikitlearn },
+    ],
+  },
+  {
+    category: 'Web arayüzü',
+    skills: [
+      { name: 'TypeScript', brand: siTypescript },
+      { name: 'React', brand: siReact },
+      { name: 'Next.js', brand: siNextdotjs },
+      { name: 'Vite', brand: siVite },
+      { name: 'Tailwind CSS', brand: siTailwindcss },
+      { name: 'TanStack Query', brand: siReactquery },
+    ],
+  },
+  {
+    category: 'Yapay zekâ & entegrasyon',
+    skills: [
+      { name: 'Google Gemini', brand: siGooglegemini },
+      { name: 'Groq (LLM)', icon: Cpu },
+      { name: 'Google ML Kit', icon: ScanText },
+      { name: 'Bluetooth & BLE', brand: siBluetooth },
+      { name: 'OpenFoodFacts', icon: Apple },
+      { name: 'TMDB', brand: siThemoviedatabase },
+    ],
+  },
+  {
+    category: 'Test & araçlar',
+    skills: [
+      { name: 'xUnit', icon: FlaskConical },
+      { name: 'pytest', brand: siPytest },
+      { name: 'Vitest', brand: siVitest },
+      { name: 'Playwright', icon: MonitorPlay },
+      { name: 'k6', brand: siK6 },
+      { name: 'GitHub Actions', brand: siGithubactions },
+      { name: 'OpenTelemetry', brand: siOpentelemetry },
+      { name: 'Git', brand: siGit },
+    ],
+  },
 ]
+
+// Brand color for the hover state; marks that are too dark to see on navy fall back to the accent blue
+function hoverColor(hex: string) {
+  const n = parseInt(hex, 16)
+  const lum = (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255
+  return lum < 0.35 ? '#13b9fd' : `#${hex}`
+}
+
+function SkillIcon({ skill }: { skill: Skill }) {
+  if (skill.brand) {
+    return (
+      <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0 fill-current" aria-hidden="true">
+        <path d={skill.brand.path} />
+      </svg>
+    )
+  }
+  const Icon = skill.icon ?? Layers
+  return <Icon size={16} strokeWidth={1.8} className="shrink-0" aria-hidden="true" />
+}
 
 export default function Skills() {
   return (
-    <section id="yetenekler" data-tone="ink" className="py-28 sm:py-40">
+    <section id="yetenekler" className="py-28 sm:py-40">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="eyebrow">Yetenekler</p>
             <h2 className="mt-5 font-display font-medium tracking-[-0.05em] leading-[0.9] text-[clamp(3rem,6vw,5.5rem)]">
-              <SplitText text="Araç" inView /> <SplitText text="kutum" inView delay={0.12} className="font-serif italic font-normal tracking-[-0.02em] text-accent" />
+              <SplitText text="Araç" inView />{' '}
+              <SplitText text="kutum" inView delay={0.12} className="font-serif italic font-normal tracking-[-0.02em] text-accent" />
             </h2>
           </div>
           <p className="text-muted max-w-xs">Hepsi yukarıdaki projelerden en az birinde kullanıldı.</p>
         </div>
 
-        {/* One row per area; hovering a row lifts it out of the muted list */}
         <ul className="mt-16 border-t border-line">
           {skillGroups.map((group, i) => (
             <motion.li
@@ -44,17 +170,15 @@ export default function Skills() {
                 </h3>
               </div>
               <ul className="md:col-span-8 flex flex-wrap gap-2">
-                {group.skills.map((skill, j) => (
-                  <motion.li
-                    key={skill}
-                    className="px-3.5 py-1.5 rounded-full border border-line text-sm text-muted transition-all duration-300 group-hover:text-fg hover:!bg-accent hover:!text-onaccent hover:!border-accent hover:-translate-y-0.5"
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: 0.15 + j * 0.035 }}
+                {group.skills.map((skill) => (
+                  <li
+                    key={skill.name}
+                    style={{ '--brand': skill.brand ? hoverColor(skill.brand.hex) : '#13b9fd' } as React.CSSProperties}
+                    className="inline-flex items-center gap-2 pl-3 pr-3.5 py-1.5 rounded-full border border-line bg-surface text-sm text-fg/85 transition-[color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-[var(--brand)] [&>svg]:text-muted [&>svg]:transition-colors [&>svg]:duration-300 hover:[&>svg]:text-[var(--brand)]"
                   >
-                    {skill}
-                  </motion.li>
+                    <SkillIcon skill={skill} />
+                    {skill.name}
+                  </li>
                 ))}
               </ul>
             </motion.li>

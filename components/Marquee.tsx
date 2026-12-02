@@ -29,7 +29,7 @@ export default function Marquee() {
   const xB = useTransform(scrollYProgress, [0, 1], ['-12%', '0%'])
 
   return (
-    <section ref={ref} data-tone="ink" aria-label="Kullandığım teknolojiler" className="py-16 sm:py-24 space-y-4 sm:space-y-6 overflow-hidden">
+    <section ref={ref} aria-label="Kullandığım teknolojiler" className="py-16 sm:py-24 space-y-4 sm:space-y-6 overflow-hidden">
       <motion.div style={{ x: xA }} className="flex">
         <Row items={rowA} />
       </motion.div>

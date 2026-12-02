@@ -41,9 +41,19 @@ export default function Hero() {
     <section
       id="hero"
       ref={ref}
-      data-tone="paper"
+     
       className="relative min-h-[100svh] flex flex-col justify-end overflow-hidden pt-24 pb-10 sm:pb-14"
     >
+      {/* Static blue glow — painted once, no blur filter or animation */}
+      <div
+        className="pointer-events-none absolute inset-0 -z-0"
+        style={{
+          background:
+            'radial-gradient(55% 60% at 12% 18%, rgba(5, 83, 177, 0.45), transparent 70%), radial-gradient(40% 50% at 88% 35%, rgba(19, 185, 253, 0.16), transparent 70%)',
+        }}
+        aria-hidden="true"
+      />
+
       <motion.div style={{ opacity: fade }} className="relative w-full max-w-[1400px] mx-auto px-5 sm:px-10">
         {/* Top meta row */}
         <motion.div
@@ -100,7 +110,7 @@ export default function Hero() {
             className="lg:col-span-8 lg:order-1 font-display font-medium tracking-[-0.05em] leading-[0.9] text-[clamp(3.2rem,11vw,10.5rem)]"
           >
             <SplitText text="Murat Efe" delay={D + 0.05} className="block" />
-            <SplitText text="Çamoğlu" delay={D + 0.3} className="block font-serif italic font-normal tracking-[-0.02em] text-accent" />
+            <SplitText text="Çamoğlu" delay={D + 0.3} className="block font-serif italic font-normal tracking-[-0.02em]" letterClassName="text-fluid pr-[0.04em]" />
           </motion.h1>
         </div>
 

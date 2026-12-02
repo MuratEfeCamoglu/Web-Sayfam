@@ -22,7 +22,8 @@ export default function Contact() {
   const year = new Date().getFullYear()
 
   return (
-    <footer id="iletisim" ref={ref} data-tone="ink" className="relative overflow-hidden pt-32 sm:pt-44">
+    <footer id="iletisim" ref={ref} className="relative overflow-hidden pt-32 sm:pt-44">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[75%] bg-gradient-to-t from-accentdeep/40 via-accentdeep/10 to-transparent" aria-hidden="true" />
       <div className="max-w-[1400px] mx-auto px-5 sm:px-10">
         <p className="eyebrow">İletişim</p>
         <div className="mt-6 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-12">
@@ -36,10 +37,10 @@ export default function Contact() {
             <Magnetic strength={0.25}>
               <a
                 href="mailto:camoglumuratefe@gmail.com"
-                className="group relative grid place-items-center w-40 h-40 sm:w-52 sm:h-52 rounded-full bg-fg text-bg font-display font-medium text-lg text-center overflow-hidden"
+                className="group relative grid place-items-center w-40 h-40 sm:w-52 sm:h-52 rounded-full bg-accent text-onaccent font-display font-medium text-lg text-center overflow-hidden"
               >
-                <span className="absolute inset-0 rounded-full bg-accent scale-0 group-hover:scale-100 transition-transform duration-500 ease-expo" />
-                <span className="relative leading-tight group-hover:text-onaccent transition-colors">
+                <span className="absolute inset-0 rounded-full bg-fg scale-0 group-hover:scale-100 transition-transform duration-500 ease-expo" />
+                <span className="relative leading-tight transition-colors">
                   E-posta
                   <br />
                   gönder ↗
@@ -49,7 +50,7 @@ export default function Contact() {
           </motion.div>
         </div>
 
-        <div className="mt-20 pt-8 border-t border-fg grid gap-8 md:grid-cols-2">
+        <div className="mt-20 pt-8 border-t border-line grid gap-8 md:grid-cols-2">
           <div className="space-y-3">
             <p className="text-lg max-w-md">Staj, yeni mezun pozisyonları ve proje iş birlikleri için yazabilirsiniz.</p>
             <a href="mailto:camoglumuratefe@gmail.com" className="group inline-flex items-center gap-2 font-display font-medium tracking-tight text-xl sm:text-3xl break-all">
@@ -65,7 +66,7 @@ export default function Contact() {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 h-12 px-5 rounded-full border border-fg font-medium hover:bg-fg hover:text-bg transition-colors duration-300"
+                    className="inline-flex items-center gap-2 h-12 px-5 rounded-full border border-line font-medium hover:border-accent hover:text-accent transition-colors duration-300"
                   >
                     <Icon size={17} />
                     {label}

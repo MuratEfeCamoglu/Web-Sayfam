@@ -38,7 +38,7 @@ export default function About() {
   const words = statement.split(' ')
 
   return (
-    <section id="hakkimda" data-tone="paper" className="relative py-32 sm:py-48">
+    <section id="hakkimda" className="relative py-32 sm:py-48">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-10">
         <Reveal>
           <p className="eyebrow mb-10">Hakkımda</p>

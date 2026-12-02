@@ -77,7 +77,7 @@ function ProjectCard({ project, index, total }: { project: FeaturedProject; inde
         href={project.live ?? project.github}
         target="_blank"
         rel="noopener noreferrer"
-        data-cursor={project.live ? 'site.open()' : 'git.open()'}
+        data-cursor={project.live ? 'Canlı' : 'Kod'}
         className="relative block aspect-[16/10] rounded-2xl overflow-hidden"
         aria-label={`${project.title} — ${project.live ? 'canlı site' : 'GitHub deposu'}`}
         initial={{ clipPath: 'inset(100% 0% 0% 0% round 16px)' }}
@@ -152,7 +152,7 @@ function ProjectCard({ project, index, total }: { project: FeaturedProject; inde
                     href={sub.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-cursor="site.open()"
+                    data-cursor="Aç"
                     className="group/sub flex items-center gap-3 p-2 pr-3 rounded-xl border border-line hover:border-fg transition-colors duration-300"
                   >
                     <Image src={sub.image} alt="" width={96} height={60} className="w-16 h-10 rounded-md object-cover object-top shrink-0" />
@@ -280,7 +280,7 @@ export default function Projects() {
   const isDesktop = useIsDesktop()
 
   return (
-    <section id="projeler" data-tone="ink" className="relative py-24 lg:py-0">
+    <section id="projeler" className="relative py-24 lg:py-0">
       {isDesktop ? <HorizontalGallery /> : <StackedGallery />}
 
       {/* Other finished projects — a list whose rows flood with the accent on hover */}
@@ -308,19 +308,19 @@ export default function Projects() {
                 rel="noopener noreferrer"
                 className="group relative grid grid-cols-[auto_1fr_auto] md:grid-cols-[3rem_1.1fr_1.6fr_1fr_auto] items-center gap-x-4 sm:gap-x-6 gap-y-1 py-5 sm:py-6 px-1 overflow-hidden"
               >
-                <span className="absolute inset-0 bg-accent origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-expo" aria-hidden="true" />
-                <span className="relative font-mono text-xs text-muted group-hover:text-onaccent transition-colors">{pad(i + 1)}</span>
-                <span className="relative font-display font-medium tracking-tight text-xl sm:text-2xl group-hover:text-onaccent group-hover:translate-x-2 transition-all duration-500 ease-expo">
+                <span className="absolute inset-0 bg-accent/10 origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-expo" aria-hidden="true" />
+                <span className="relative font-mono text-xs text-muted transition-colors">{pad(i + 1)}</span>
+                <span className="relative font-display font-medium tracking-tight text-xl sm:text-2xl group-hover:text-accent group-hover:translate-x-2 transition-all duration-500 ease-expo">
                   <span className="mr-2" aria-hidden="true">{project.emoji}</span>
                   {project.title}
                 </span>
-                <span className="relative hidden md:block text-sm text-muted group-hover:text-onaccent transition-colors">{project.description}</span>
-                <span className="relative hidden md:block font-mono text-xs text-muted group-hover:text-onaccent transition-colors">{project.tech}</span>
-                <span className="relative flex items-center gap-3 group-hover:text-onaccent transition-colors">
+                <span className="relative hidden md:block text-sm text-muted transition-colors">{project.description}</span>
+                <span className="relative hidden md:block font-mono text-xs text-muted transition-colors">{project.tech}</span>
+                <span className="relative flex items-center gap-3 transition-colors">
                   {project.live && <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-[0.18em]">Canlı</span>}
                   <ArrowUpRight size={20} className="transition-transform duration-500 ease-expo group-hover:rotate-45" />
                 </span>
-                <span className="relative col-span-3 md:hidden text-sm text-muted group-hover:text-onaccent transition-colors">{project.description}</span>
+                <span className="relative col-span-3 md:hidden text-sm text-muted transition-colors">{project.description}</span>
               </a>
             </motion.li>
           ))}

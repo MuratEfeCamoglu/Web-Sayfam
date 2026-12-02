@@ -42,14 +42,14 @@ const certificates: {
 
 export default function Certificates() {
   return (
-    <section id="sertifikalar" data-tone="paper" className="py-28 sm:py-40">
+    <section id="sertifikalar" className="py-28 sm:py-40 bg-surface/60 border-t border-line">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-10">
         <p className="eyebrow">Sertifikalar</p>
         <h2 className="mt-5 font-display font-medium tracking-[-0.05em] leading-[0.9] text-[clamp(3rem,6vw,5.5rem)]">
           <SplitText text="Belgeler" inView /> <SplitText text="& ödüller" inView delay={0.12} className="font-serif italic font-normal tracking-[-0.02em] text-accent" />
         </h2>
 
-        <ul className="mt-16 border-t border-fg">
+        <ul className="mt-16 border-t border-line">
           {certificates.map((cert, i) => {
             const Tag = cert.link ? 'a' : 'div'
             return (
@@ -62,16 +62,16 @@ export default function Certificates() {
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: i * 0.06 }}
               >
                 <Tag
-                  {...(cert.link ? { href: cert.link, target: '_blank', rel: 'noopener noreferrer', 'data-cursor': 'pdf.open()' } : {})}
+                  {...(cert.link ? { href: cert.link, target: '_blank', rel: 'noopener noreferrer', 'data-cursor': 'PDF' } : {})}
                   className="group relative grid grid-cols-[2rem_1fr_auto] sm:grid-cols-[3rem_1fr_14rem_auto] items-center gap-4 py-6 sm:py-7 px-1 overflow-hidden"
                 >
                   {/* Fill that rises on hover */}
-                  <span className="absolute inset-0 bg-fg origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-expo" aria-hidden="true" />
-                  <span className="relative font-mono text-xs text-muted group-hover:text-bg transition-colors">0{i + 1}</span>
-                  <p className="relative min-w-0 font-display font-medium tracking-[-0.02em] text-lg sm:text-2xl leading-snug group-hover:text-bg group-hover:translate-x-2 transition-all duration-500 ease-expo">
+                  <span className="absolute inset-0 bg-accent/10 origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-expo" aria-hidden="true" />
+                  <span className="relative font-mono text-xs text-muted  transition-colors">0{i + 1}</span>
+                  <p className="relative min-w-0 font-display font-medium tracking-[-0.02em] text-lg sm:text-2xl leading-snug group-hover:text-accent group-hover:translate-x-2 transition-all duration-500 ease-expo">
                     {cert.title}
                   </p>
-                  <p className="relative hidden sm:block font-mono text-xs text-muted group-hover:text-bg transition-colors">
+                  <p className="relative hidden sm:block font-mono text-xs text-muted  transition-colors">
                     {cert.issuer}
                     {cert.date && <><br />{cert.date}</>}
                   </p>
@@ -87,7 +87,7 @@ export default function Certificates() {
                   ) : (
                     <span className="w-10" />
                   )}
-                  <p className="relative col-start-2 col-span-2 sm:hidden -mt-2 font-mono text-xs text-muted group-hover:text-bg transition-colors">
+                  <p className="relative col-start-2 col-span-2 sm:hidden -mt-2 font-mono text-xs text-muted  transition-colors">
                     {cert.issuer}
                     {cert.date && ` · ${cert.date}`}
                   </p>

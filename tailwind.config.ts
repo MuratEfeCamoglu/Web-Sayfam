@@ -1,8 +1,6 @@
 import type { Config } from 'tailwindcss'
 
-// Design tokens — "Kromatik": every section carries its own tone (see globals.css → [data-tone]).
-// Colors are CSS variables registered with @property, so the whole page glides between tones
-// while scrolling. Derived tokens (muted, line, surface) are mixed from fg/bg and follow along.
+// Design tokens — night navy background, Flutter blues as the accent (CSS variables in globals.css).
 const mix = (v: string) => `color-mix(in oklab, var(${v}) calc(<alpha-value> * 100%), transparent)`
 
 const config: Config = {
@@ -24,9 +22,10 @@ const config: Config = {
         fg: mix('--fg'),
         accent: mix('--accent'),
         onaccent: mix('--on-accent'),
-        muted: 'color-mix(in oklab, var(--fg) 72%, var(--bg))',
-        line: 'color-mix(in oklab, var(--fg) 16%, transparent)',
-        surface: 'color-mix(in oklab, var(--fg) 5%, var(--bg))',
+        accentdeep: mix('--accent-deep'),
+        muted: '#97a4ba', // mist, lifted a little for readability
+        line: 'rgba(238, 243, 250, 0.12)',
+        surface: '#0b1224', // deep — raised panels
       },
       transitionTimingFunction: {
         expo: 'cubic-bezier(0.22, 1, 0.36, 1)',

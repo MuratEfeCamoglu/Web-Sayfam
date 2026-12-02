@@ -3,56 +3,14 @@
 @tailwind utilities;
 
 /* ============================
-   Tone system
-   Registered properties can be transitioned, so switching data-tone on <html>
-   cross-fades every color on the page at once.
+   Palette — one calm theme in the original navy & Flutter blues (no tone switching)
    ============================ */
-@property --bg {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #f2f0eb;
-}
-@property --fg {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #111111;
-}
-@property --accent {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #2f45e0;
-}
-@property --on-accent {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #ffffff;
-}
-
 :root {
-  --bg: #f2f0eb;
-  --fg: #111111;
-  --accent: #2f45e0;
-  --on-accent: #ffffff;
-  transition:
-    --bg 0.6s ease,
-    --fg 0.6s ease,
-    --accent 0.6s ease,
-    --on-accent 0.6s ease;
-}
-
-/* Açık — warm off-white, blue accent */
-:root[data-tone='paper'] {
-  --bg: #f2f0eb;
-  --fg: #111111;
-  --accent: #2f45e0;
-  --on-accent: #ffffff;
-}
-/* Koyu — near black, the same blue lifted for contrast */
-:root[data-tone='ink'] {
-  --bg: #0e0e10;
-  --fg: #f2f0eb;
-  --accent: #8f9cff;
-  --on-accent: #0e0e10;
+  --bg: #060913; /* night */
+  --fg: #eef3fa; /* snow */
+  --accent: #13b9fd; /* Flutter light blue */
+  --accent-deep: #0553b1; /* Flutter deep blue */
+  --on-accent: #060913;
 }
 
 /* ============================
@@ -103,6 +61,14 @@ body {
   background-size: 100% 1px;
 }
 
+/* Blue gradient text, used on single accent words */
+.text-fluid {
+  background: linear-gradient(100deg, #13b9fd 0%, #6fd8ff 45%, #2b7fe0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 /* Outlined display text */
 .text-outline {
   -webkit-text-stroke: 1px color-mix(in oklab, var(--fg) 35%, transparent);
@@ -113,9 +79,6 @@ body {
   html {
     scroll-behavior: auto;
   }
-  :root {
-    transition: none;
-  }
   .animate-marquee,
   .animate-spin-slow {
     animation: none !important;
@@ -123,44 +86,69 @@ body {
 }
 
 /* ============================
-   Code cursor (components/motion/CodeCursor.tsx)
+   Follower cursor (components/motion/Cursor.tsx)
+   Size changes use transform: scale, so they never trigger layout.
    ============================ */
-.code-cursor__caret {
-  display: block;
-  width: 8px;
-  height: 15px;
-  background: var(--accent);
-  animation: caret-blink 1.05s steps(1) infinite;
+.cursor-ring,
+.cursor-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  border-radius: 9999px;
+  will-change: transform;
 }
-.code-cursor__tag {
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid rgba(19, 185, 253, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease;
+}
+.cursor-ring::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  background: #13b9fd;
+  transform: scale(0.3);
+  opacity: 0;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+}
+.cursor-ring[data-mode='link']::before {
+  transform: scale(1.6);
+  opacity: 0.16;
+}
+.cursor-ring[data-mode='label']::before {
+  transform: scale(2.7);
+  opacity: 1;
+}
+.cursor-ring__label {
+  position: relative;
   display: none;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--fg);
-  color: var(--bg);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12px;
-  line-height: 1.4;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #060913;
   white-space: nowrap;
 }
-.code-cursor[data-mode='tag'] .code-cursor__caret {
-  display: none;
-}
-.code-cursor[data-mode='tag'] .code-cursor__tag {
+.cursor-ring[data-mode='label'] .cursor-ring__label {
   display: block;
 }
-@keyframes caret-blink {
-  50% {
-    opacity: 0;
-  }
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: #13b9fd;
+  transition: opacity 0.2s ease;
 }
 @media (hover: none) {
-  .code-cursor {
+  .cursor-layer {
     display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .code-cursor__caret {
-    animation: none;
   }
 }

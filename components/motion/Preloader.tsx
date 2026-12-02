@@ -31,11 +31,11 @@ export default function Preloader() {
       {!done && (
         <motion.div className="fixed inset-0 z-[100] pointer-events-none" exit={{ opacity: 1 }} transition={{ duration: 0.8 }} aria-hidden="true">
           <motion.div
-            className="absolute inset-0 z-10 bg-[#0e0e10] text-[#f2f0eb] flex flex-col justify-between p-6 sm:p-10"
+            className="absolute inset-0 z-10 bg-[#060913] text-[#eef3fa] flex flex-col justify-between p-6 sm:p-10"
             exit={{ y: '-100%' }}
             transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
           >
-            <div className="flex justify-between font-mono text-xs uppercase tracking-[0.18em] text-[#8d8d93]">
+            <div className="flex justify-between font-mono text-xs uppercase tracking-[0.18em] text-[#97a4ba]">
               <span>Murat Efe Çamoğlu</span>
               <span>Portfolyo · 2026</span>
             </div>
@@ -46,13 +46,13 @@ export default function Preloader() {
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               >
-                Merhaba<span className="font-serif italic text-[#8f9cff]">.</span>
+                Merhaba<span className="font-serif italic text-[#13b9fd]">.</span>
               </motion.p>
               <span className="font-display font-medium tracking-tighter leading-none tabular-nums text-[clamp(4rem,14vw,12rem)]">
                 {count}
               </span>
             </div>
-            <div className="absolute left-0 bottom-0 h-px bg-[#8f9cff]" style={{ width: `${count}%` }} />
+            <div className="absolute left-0 bottom-0 h-px bg-[#13b9fd]" style={{ width: `${count}%` }} />
           </motion.div>
         </motion.div>
       )}
