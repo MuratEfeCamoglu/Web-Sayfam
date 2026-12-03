@@ -100,6 +100,7 @@ export const featuredProjects: FeaturedProject[] = [
     tags: ['Python', 'FastAPI', 'React 19', 'TypeScript', 'Tailwind CSS', 'Gemini'],
     category: 'veri',
     github: 'https://github.com/MuratEfeCamoglu/KariyerAI',
+    live: 'https://kariyerai-ul3i.onrender.com',
     image: '/projects/kariyerai.jpg',
     imageSize: [1440, 900],
     frame: 'browser',
